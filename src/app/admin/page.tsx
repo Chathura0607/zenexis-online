@@ -33,6 +33,7 @@ import {
   addProduct,
   updateProduct,
   deleteProduct,
+  syncAtlasCatalog,
   getStoredOrders,
   updateOrderStatus,
   getStoredSchoolRequests,
@@ -100,6 +101,7 @@ export default function AdminPage() {
 
   // Data
   const [products, setProducts] = useState<Product[]>([]);
+  const [isSyncingAtlas, setIsSyncingAtlas] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [schoolRequests, setSchoolRequests] = useState<SchoolListRequest[]>([]);
   const [studyResources, setStudyResources] = useState<StudyResource[]>([]);
@@ -202,6 +204,20 @@ export default function AdminPage() {
       console.warn('Cloud sync error:', err);
     } finally {
       setIsRefreshingCloud(false);
+    }
+  };
+
+  const handleSyncAtlasCatalog = async () => {
+    setIsSyncingAtlas(true);
+    try {
+      const res = await syncAtlasCatalog();
+      loadData();
+      alert(`✅ Atlas Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products from the September 2026 Price List into your store database.`);
+    } catch (err) {
+      console.error(err);
+      alert('Failed to sync Atlas catalog.');
+    } finally {
+      setIsSyncingAtlas(false);
     }
   };
 
@@ -2691,6 +2707,16 @@ export default function AdminPage() {
                     </button>
                   )}
                 </div>
+
+                <button
+                  onClick={handleSyncAtlasCatalog}
+                  disabled={isSyncingAtlas}
+                  className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
+                  title="Sync 208 Atlas Products from September 2026 Price List"
+                >
+                  <BookOpenIcon className="w-4 h-4" />
+                  <span>{isSyncingAtlas ? 'Syncing...' : 'Atlas 2026 Sync (208)'}</span>
+                </button>
 
                 <button
                   onClick={() => setActiveTab('ai_add')}

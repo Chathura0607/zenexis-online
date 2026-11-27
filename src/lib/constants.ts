@@ -1,4 +1,5 @@
 import { Product, StudyCollection } from '@/types';
+import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
 
 export const SHOP_CONFIG = {
   name: 'Zenexis',
@@ -25,10 +26,11 @@ export const CATEGORIES = [
 ];
 
 /**
- * Production Ready Empty Product State
- * All products are dynamically loaded from your Cloud Firestore Database / Zenexis POS.
+ * 208 Authentic Atlas Axillia Sri Lanka Products
+ * Imported directly from official Price List (September 2026).
+ * All items include official product codes, MRP pricing, enriched names, Sinhala titles, and visuals.
  */
-export const INITIAL_PRODUCTS: Product[] = [];
+export const INITIAL_PRODUCTS: Product[] = ATLAS_CATALOG_PRODUCTS;
 
 /**
  * High-definition fallback banners for POS products that don't have images uploaded.

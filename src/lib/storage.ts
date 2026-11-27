@@ -1,5 +1,6 @@
 import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource } from '@/types';
 import { INITIAL_PRODUCTS, INITIAL_NOTIFICATIONS, SHOP_CONFIG } from './constants';
+import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
 import {
   saveProductToFirestore,
   deleteProductFromFirestore,
@@ -52,7 +53,13 @@ export const getStoredProducts = (): Product[] => {
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
       return INITIAL_PRODUCTS;
     }
-    return JSON.parse(data);
+    const parsed = JSON.parse(data);
+    // If existing local storage has 0 products or outdated empty list, auto-seed with Atlas catalog
+    if (Array.isArray(parsed) && parsed.length === 0 && INITIAL_PRODUCTS.length > 0) {
+      localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
+      return INITIAL_PRODUCTS;
+    }
+    return parsed;
   } catch {
     return INITIAL_PRODUCTS;
   }
@@ -62,6 +69,46 @@ export const saveStoredProducts = (products: Product[]) => {
   if (!isClient) return;
   localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
   window.dispatchEvent(new Event('zenexis_products_updated'));
+};
+
+/**
+ * 1-Click Sync: Merges the 208 Atlas 2026 products into client storage & Firestore database
+ */
+export const syncAtlasCatalog = async (): Promise<{ count: number; added: number }> => {
+  const current = getStoredProducts();
+  const currentMap = new Map<string, Product>();
+  current.forEach((p) => currentMap.set(p.id, p));
+
+  let added = 0;
+  ATLAS_CATALOG_PRODUCTS.forEach((p) => {
+    if (!currentMap.has(p.id)) {
+      currentMap.set(p.id, p);
+      added++;
+    } else {
+      const existing = currentMap.get(p.id)!;
+      currentMap.set(p.id, {
+        ...existing,
+        price: p.price,
+        originalPrice: p.originalPrice,
+        image: existing.image || p.image,
+      });
+    }
+  });
+
+  const merged = Array.from(currentMap.values());
+  saveStoredProducts(merged);
+
+  if (isFirebaseConnected()) {
+    try {
+      for (const p of ATLAS_CATALOG_PRODUCTS) {
+        await saveProductToFirestore(p);
+      }
+    } catch (e) {
+      console.warn('Firebase batch sync warning:', e);
+    }
+  }
+
+  return { count: merged.length, added };
 };
 
 /**
