@@ -3,7 +3,7 @@ import { Product } from '@/types';
 /**
  * 208 Authentic Atlas Axillia Sri Lanka Products
  * Imported from official Price List (September 2026)
- * Complete with wholesale code, MRP pricing, enriched names, Sinhala titles, and high-definition imagery.
+ * Enriched with official Atlas MyShop images, Ex-Dealer selling prices, MRP, and Sinhala titles.
  */
 export const ATLAS_CATALOG_PRODUCTS: Product[] = [
   {
@@ -14,7 +14,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 48.75,
     "originalPrice": 65,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 48.75 (Market MRP: Rs. 65). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0012116-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -45,7 +45,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 48.75,
     "originalPrice": 65,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 48.75 (Market MRP: Rs. 65). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0012117-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -76,7 +76,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -107,7 +107,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013040-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -138,7 +138,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013301-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -169,7 +169,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 93.75,
     "originalPrice": 125,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 93.75 (Market MRP: Rs. 125). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013040-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -200,7 +200,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 131.25,
     "originalPrice": 175,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 131.25 (Market MRP: Rs. 175). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013301-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -231,7 +231,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 127.5,
     "originalPrice": 170,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 127.5 (Market MRP: Rs. 170). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013040-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -262,7 +262,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 161.25,
     "originalPrice": 215,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 161.25 (Market MRP: Rs. 215). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013901-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -293,7 +293,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 157.5,
     "originalPrice": 210,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 157.5 (Market MRP: Rs. 210). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013040-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -324,7 +324,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 307.5,
     "originalPrice": 410,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 307.5 (Market MRP: Rs. 410). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0014701-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -355,7 +355,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 86.25,
     "originalPrice": 115,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 86.25 (Market MRP: Rs. 115). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0032101-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -387,7 +387,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 86.25,
     "originalPrice": 115,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 86.25 (Market MRP: Rs. 115). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0032102-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -419,7 +419,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 127.5,
     "originalPrice": 170,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 127.5 (Market MRP: Rs. 170). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033022-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -451,7 +451,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 127.5,
     "originalPrice": 170,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 127.5 (Market MRP: Rs. 170). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033023-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -483,7 +483,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 187.5,
     "originalPrice": 250,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 187.5 (Market MRP: Rs. 250). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033301-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -515,7 +515,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 187.5,
     "originalPrice": 250,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 187.5 (Market MRP: Rs. 250). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033302-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -547,7 +547,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 262.5,
     "originalPrice": 350,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 262.5 (Market MRP: Rs. 350). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033701-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -579,7 +579,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 262.5,
     "originalPrice": 350,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 262.5 (Market MRP: Rs. 350). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033702-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -611,7 +611,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 330,
     "originalPrice": 440,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 330 (Market MRP: Rs. 440). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033901-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -643,7 +643,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 330,
     "originalPrice": 440,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 330 (Market MRP: Rs. 440). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033902-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -675,7 +675,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 322.5,
     "originalPrice": 430,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 322.5 (Market MRP: Rs. 430). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033901-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -707,7 +707,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 675,
     "originalPrice": 900,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 675 (Market MRP: Rs. 900). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0034701-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -739,7 +739,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -770,7 +770,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 146.25,
     "originalPrice": 195,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 146.25 (Market MRP: Rs. 195). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -801,7 +801,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 195,
     "originalPrice": 260,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 195 (Market MRP: Rs. 260). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -832,7 +832,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 232.5,
     "originalPrice": 310,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 232.5 (Market MRP: Rs. 310). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -863,7 +863,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -894,7 +894,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 146.25,
     "originalPrice": 195,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 146.25 (Market MRP: Rs. 195). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -925,7 +925,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 187.5,
     "originalPrice": 250,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 187.5 (Market MRP: Rs. 250). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -956,7 +956,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 232.5,
     "originalPrice": 310,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 232.5 (Market MRP: Rs. 310). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -987,7 +987,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1018,7 +1018,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 150,
     "originalPrice": 200,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 150 (Market MRP: Rs. 200). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1049,7 +1049,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1080,7 +1080,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1111,7 +1111,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1142,7 +1142,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 202.5,
     "originalPrice": 270,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 202.5 (Market MRP: Rs. 270). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183004-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1173,7 +1173,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 101.25,
     "originalPrice": 135,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 101.25 (Market MRP: Rs. 135). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1204,7 +1204,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 202.5,
     "originalPrice": 270,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 202.5 (Market MRP: Rs. 270). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1235,7 +1235,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 232.5,
     "originalPrice": 310,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 232.5 (Market MRP: Rs. 310). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1266,7 +1266,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 195,
     "originalPrice": 260,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 195 (Market MRP: Rs. 260). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1297,7 +1297,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/06/PF0042105.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1331,7 +1331,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 176.25,
     "originalPrice": 235,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 176.25 (Market MRP: Rs. 235). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043002-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1365,7 +1365,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 210,
     "originalPrice": 280,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 210 (Market MRP: Rs. 280). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043002-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1399,7 +1399,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 277.5,
     "originalPrice": 370,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 277.5 (Market MRP: Rs. 370). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043002-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1433,7 +1433,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 101.25,
     "originalPrice": 135,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 101.25 (Market MRP: Rs. 135). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043003-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1465,7 +1465,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 176.25,
     "originalPrice": 235,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 176.25 (Market MRP: Rs. 235). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043003-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1497,7 +1497,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 101.25,
     "originalPrice": 135,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 101.25 (Market MRP: Rs. 135). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/06/PF0042105.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1529,7 +1529,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 176.25,
     "originalPrice": 235,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 176.25 (Market MRP: Rs. 235). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0043002-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1561,7 +1561,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1593,7 +1593,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1625,7 +1625,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1657,7 +1657,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1689,7 +1689,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1721,7 +1721,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1753,7 +1753,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 97.5,
     "originalPrice": 130,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 97.5 (Market MRP: Rs. 130). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1785,7 +1785,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 93.75,
     "originalPrice": 125,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 93.75 (Market MRP: Rs. 125). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1817,7 +1817,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 157.5,
     "originalPrice": 210,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 157.5 (Market MRP: Rs. 210). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1849,7 +1849,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1882,7 +1882,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1913,7 +1913,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 101.25,
     "originalPrice": 135,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 101.25 (Market MRP: Rs. 135). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1944,7 +1944,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -1975,7 +1975,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 232.5,
     "originalPrice": 310,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 232.5 (Market MRP: Rs. 310). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2006,7 +2006,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 60,
     "originalPrice": 80,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 60 (Market MRP: Rs. 80). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0051501-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2037,7 +2037,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 93.75,
     "originalPrice": 125,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 93.75 (Market MRP: Rs. 125). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0052101-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2068,7 +2068,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 146.25,
     "originalPrice": 195,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 146.25 (Market MRP: Rs. 195). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0053001-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2099,7 +2099,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 180,
     "originalPrice": 240,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 180 (Market MRP: Rs. 240). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0072101-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2130,7 +2130,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 262.5,
     "originalPrice": 350,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 262.5 (Market MRP: Rs. 350). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0052101-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2161,7 +2161,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 450,
     "originalPrice": 600,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 450 (Market MRP: Rs. 600). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0053001-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2384,7 +2384,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2415,7 +2415,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2446,7 +2446,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 78.75,
     "originalPrice": 105,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 78.75 (Market MRP: Rs. 105). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2477,7 +2477,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 78.75,
     "originalPrice": 105,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 78.75 (Market MRP: Rs. 105). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2508,7 +2508,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 116.25,
     "originalPrice": 155,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 116.25 (Market MRP: Rs. 155). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2539,7 +2539,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 112.5,
     "originalPrice": 150,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 112.5 (Market MRP: Rs. 150). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2570,7 +2570,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 142.5,
     "originalPrice": 190,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 142.5 (Market MRP: Rs. 190). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2601,7 +2601,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 142.5,
     "originalPrice": 190,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 142.5 (Market MRP: Rs. 190). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2632,7 +2632,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 116.25,
     "originalPrice": 155,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 116.25 (Market MRP: Rs. 155). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2664,7 +2664,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 116.25,
     "originalPrice": 155,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 116.25 (Market MRP: Rs. 155). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2696,7 +2696,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 168.75,
     "originalPrice": 225,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 168.75 (Market MRP: Rs. 225). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/01/PF0033335.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2728,7 +2728,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 168.75,
     "originalPrice": 225,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 168.75 (Market MRP: Rs. 225). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/01/PF0033335.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2760,7 +2760,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 228.75,
     "originalPrice": 305,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 228.75 (Market MRP: Rs. 305). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2792,7 +2792,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 228.75,
     "originalPrice": 305,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 228.75 (Market MRP: Rs. 305). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2824,7 +2824,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 292.5,
     "originalPrice": 390,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 292.5 (Market MRP: Rs. 390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2856,7 +2856,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 292.5,
     "originalPrice": 390,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 292.5 (Market MRP: Rs. 390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/03/PF0033038.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2888,7 +2888,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 86.25,
     "originalPrice": 115,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 86.25 (Market MRP: Rs. 115). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0052101-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2919,7 +2919,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 131.25,
     "originalPrice": 175,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 131.25 (Market MRP: Rs. 175). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0053001-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2950,7 +2950,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -2982,7 +2982,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3014,7 +3014,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3046,7 +3046,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 52.5,
     "originalPrice": 70,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 52.5 (Market MRP: Rs. 70). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3078,7 +3078,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 116.25,
     "originalPrice": 155,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 116.25 (Market MRP: Rs. 155). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3110,7 +3110,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 142.5,
     "originalPrice": 190,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 142.5 (Market MRP: Rs. 190). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3142,7 +3142,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 116.25,
     "originalPrice": 155,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 116.25 (Market MRP: Rs. 155). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3174,7 +3174,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 142.5,
     "originalPrice": 190,
     "description": "Official genuine Homerun product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 142.5 (Market MRP: Rs. 190). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1584697964190-705b893a7d2f?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0013041-min.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3206,7 +3206,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 75,
     "originalPrice": 100,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 75 (Market MRP: Rs. 100). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033313.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3237,7 +3237,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 123.75,
     "originalPrice": 165,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 123.75 (Market MRP: Rs. 165). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2024/12/PF0013328-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3268,7 +3268,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 187.5,
     "originalPrice": 250,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 187.5 (Market MRP: Rs. 250). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033313.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3299,7 +3299,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 225,
     "originalPrice": 300,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 225 (Market MRP: Rs. 300). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033313.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3330,7 +3330,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 168.75,
     "originalPrice": 225,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 168.75 (Market MRP: Rs. 225). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033013.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3362,7 +3362,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 168.75,
     "originalPrice": 225,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 168.75 (Market MRP: Rs. 225). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033317-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3394,7 +3394,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 255,
     "originalPrice": 340,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 255 (Market MRP: Rs. 340). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033313.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3426,7 +3426,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 255,
     "originalPrice": 340,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 255 (Market MRP: Rs. 340). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033317-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3458,7 +3458,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 352.5,
     "originalPrice": 470,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 352.5 (Market MRP: Rs. 470). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033711.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3490,7 +3490,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 352.5,
     "originalPrice": 470,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 352.5 (Market MRP: Rs. 470). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033317-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3522,7 +3522,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 431.25,
     "originalPrice": 575,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 431.25 (Market MRP: Rs. 575). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033911-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3554,7 +3554,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 431.25,
     "originalPrice": 575,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 431.25 (Market MRP: Rs. 575). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0033317-1.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3586,7 +3586,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 131.25,
     "originalPrice": 175,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 131.25 (Market MRP: Rs. 175). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3617,7 +3617,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 131.25,
     "originalPrice": 175,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 131.25 (Market MRP: Rs. 175). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3648,7 +3648,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 206.25,
     "originalPrice": 275,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 206.25 (Market MRP: Rs. 275). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3679,7 +3679,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 206.25,
     "originalPrice": 275,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 206.25 (Market MRP: Rs. 275). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3710,7 +3710,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 255,
     "originalPrice": 340,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 255 (Market MRP: Rs. 340). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3741,7 +3741,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 255,
     "originalPrice": 340,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 255 (Market MRP: Rs. 340). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3772,7 +3772,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 300,
     "originalPrice": 400,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 300 (Market MRP: Rs. 400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3803,7 +3803,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 300,
     "originalPrice": 400,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 300 (Market MRP: Rs. 400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3834,7 +3834,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 750,
     "originalPrice": 1000,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 750 (Market MRP: Rs. 1000). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3865,7 +3865,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 300,
     "originalPrice": 400,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 300 (Market MRP: Rs. 400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3896,7 +3896,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 600,
     "originalPrice": 800,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 600 (Market MRP: Rs. 800). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -3927,7 +3927,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 450,
     "originalPrice": 600,
     "description": "Official genuine Innov8 product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 450 (Market MRP: Rs. 600). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0183703-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4354,7 +4354,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 210,
     "originalPrice": 280,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 210 (Market MRP: Rs. 280). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4386,7 +4386,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 768.75,
     "originalPrice": 1025,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 768.75 (Market MRP: Rs. 1025). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4419,7 +4419,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 768.75,
     "originalPrice": 1025,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 768.75 (Market MRP: Rs. 1025). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4451,7 +4451,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 270,
     "originalPrice": 360,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 270 (Market MRP: Rs. 360). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4483,7 +4483,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 270,
     "originalPrice": 360,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 270 (Market MRP: Rs. 360). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4515,7 +4515,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 270,
     "originalPrice": 360,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 270 (Market MRP: Rs. 360). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4547,7 +4547,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 270,
     "originalPrice": 360,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 270 (Market MRP: Rs. 360). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4579,7 +4579,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 270,
     "originalPrice": 360,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 270 (Market MRP: Rs. 360). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4610,7 +4610,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 210,
     "originalPrice": 280,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 210 (Market MRP: Rs. 280). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4642,7 +4642,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 142.5,
     "originalPrice": 270,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 142.5 (Market MRP: Rs. 270). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4674,7 +4674,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 495,
     "originalPrice": 660,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 495 (Market MRP: Rs. 660). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4706,7 +4706,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 495,
     "originalPrice": 660,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 495 (Market MRP: Rs. 660). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4738,7 +4738,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 495,
     "originalPrice": 660,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 495 (Market MRP: Rs. 660). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4770,7 +4770,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 495,
     "originalPrice": 660,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 495 (Market MRP: Rs. 660). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4802,7 +4802,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 495,
     "originalPrice": 660,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 495 (Market MRP: Rs. 660). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4834,7 +4834,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 562.5,
     "originalPrice": 750,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 562.5 (Market MRP: Rs. 750). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4866,7 +4866,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 562.5,
     "originalPrice": 750,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 562.5 (Market MRP: Rs. 750). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4898,7 +4898,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 562.5,
     "originalPrice": 750,
     "description": "Official genuine Atlas product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 562.5 (Market MRP: Rs. 750). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2020/11/PF0084105-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4930,7 +4930,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 205.8,
     "originalPrice": 490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 205.8 (Market MRP: Rs. 490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4962,7 +4962,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 205.8,
     "originalPrice": 490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 205.8 (Market MRP: Rs. 490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -4994,7 +4994,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 205.8,
     "originalPrice": 490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 205.8 (Market MRP: Rs. 490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5026,7 +5026,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5058,7 +5058,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5090,7 +5090,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5122,7 +5122,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5154,7 +5154,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5186,7 +5186,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 203,
     "originalPrice": 290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 203 (Market MRP: Rs. 290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5218,7 +5218,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5251,7 +5251,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 182,
     "originalPrice": 260,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 182 (Market MRP: Rs. 260). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5283,7 +5283,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2443,
     "originalPrice": 3490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2443 (Market MRP: Rs. 3490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5315,7 +5315,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 4403,
     "originalPrice": 6290,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 4403 (Market MRP: Rs. 6290). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5347,7 +5347,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 1043,
     "originalPrice": 1490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 1043 (Market MRP: Rs. 1490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5379,7 +5379,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 1043,
     "originalPrice": 1490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 1043 (Market MRP: Rs. 1490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5411,7 +5411,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 1043,
     "originalPrice": 1490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 1043 (Market MRP: Rs. 1490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5443,7 +5443,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5476,7 +5476,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5509,7 +5509,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5542,7 +5542,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5575,7 +5575,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5608,7 +5608,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5641,7 +5641,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5674,7 +5674,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5707,7 +5707,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5740,7 +5740,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 98,
     "originalPrice": 140,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 98 (Market MRP: Rs. 140). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5773,7 +5773,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 833,
     "originalPrice": 1190,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 833 (Market MRP: Rs. 1190). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5805,7 +5805,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 273,
     "originalPrice": 390,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 273 (Market MRP: Rs. 390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5838,7 +5838,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 693,
     "originalPrice": 990,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 693 (Market MRP: Rs. 990). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5870,7 +5870,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 273,
     "originalPrice": 390,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 273 (Market MRP: Rs. 390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5902,7 +5902,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 553,
     "originalPrice": 790,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 553 (Market MRP: Rs. 790). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5934,7 +5934,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 343,
     "originalPrice": 490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 343 (Market MRP: Rs. 490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2023/01/TT0071001-B-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5967,7 +5967,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 763,
     "originalPrice": 1090,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 763 (Market MRP: Rs. 1090). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -5999,7 +5999,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 817.5,
     "originalPrice": 1090,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 817.5 (Market MRP: Rs. 1090). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/10/510018-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6031,7 +6031,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 343,
     "originalPrice": 490,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 343 (Market MRP: Rs. 490). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6063,7 +6063,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 973,
     "originalPrice": 1390,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 973 (Market MRP: Rs. 1390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6095,7 +6095,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 875,
     "originalPrice": 1250,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 875 (Market MRP: Rs. 1250). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6127,7 +6127,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 1120,
     "originalPrice": 1600,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 1120 (Market MRP: Rs. 1600). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6159,7 +6159,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 693,
     "originalPrice": 990,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 693 (Market MRP: Rs. 990). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/10/510018-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6191,7 +6191,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 973,
     "originalPrice": 1390,
     "description": "Official genuine Atlas Play Palz product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 973 (Market MRP: Rs. 1390). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2026/09/509832--600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6223,7 +6223,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2475,
     "originalPrice": 3300,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2475 (Market MRP: Rs. 3300). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/11/GF7001401-21-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6255,7 +6255,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2475,
     "originalPrice": 3300,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2475 (Market MRP: Rs. 3300). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/11/GF7001402-31-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6287,7 +6287,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2325,
     "originalPrice": 3100,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2325 (Market MRP: Rs. 3100). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/11/GF7001402-31-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6319,7 +6319,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2475,
     "originalPrice": 3300,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2475 (Market MRP: Rs. 3300). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/09/GF7001405-11-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6351,7 +6351,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2475,
     "originalPrice": 3300,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2475 (Market MRP: Rs. 3300). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/09/GF7001405-11-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6383,7 +6383,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2325,
     "originalPrice": 3100,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2325 (Market MRP: Rs. 3100). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/09/GF7001405-11-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6415,7 +6415,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2325,
     "originalPrice": 3100,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2325 (Market MRP: Rs. 3100). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/09/GF7001405-11-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6511,7 +6511,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2550,
     "originalPrice": 3400,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2550 (Market MRP: Rs. 3400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/11/GF7001401-21-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6543,7 +6543,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2550,
     "originalPrice": 3400,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2550 (Market MRP: Rs. 3400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/11/GF7001402-31-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [
@@ -6575,7 +6575,7 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
     "price": 2550,
     "originalPrice": 3400,
     "description": "Official genuine Atlas Active Fit product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. 2550 (Market MRP: Rs. 3400). Islandwide Cash on Delivery available from Zenexis Ambalangoda.",
-    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700&auto=format&fit=crop&q=80",
+    "image": "https://www.atlasmyshop.lk/wp-content/uploads/2025/09/GF7001405-11-min-600x600.jpg",
     "inStock": true,
     "stockCount": 50,
     "tags": [

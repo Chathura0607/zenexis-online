@@ -25,6 +25,7 @@ import {
   TrendingUpIcon,
   BarChartIcon,
   BookOpenIcon,
+  EditIcon,
 } from '@/components/icons';
 import { Product, Order, SchoolListRequest, ProductCategory, OrderStatus, StudyResource, StudyResourceCategory } from '@/types';
 import {
@@ -141,6 +142,21 @@ export default function AdminPage() {
   const [restockExactQty, setRestockExactQty] = useState<number>(20);
   const [restockNewPrice, setRestockNewPrice] = useState<number | ''>('');
   const [isSubmittingRestock, setIsSubmittingRestock] = useState(false);
+
+  // Edit Product Modal State
+  const [isEditProductModalOpen, setIsEditProductModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editNameSi, setEditNameSi] = useState('');
+  const [editCategory, setEditCategory] = useState<ProductCategory>('stationery');
+  const [editPrice, setEditPrice] = useState<number | ''>('');
+  const [editOriginalPrice, setEditOriginalPrice] = useState<number | ''>('');
+  const [editStockCount, setEditStockCount] = useState<number>(50);
+  const [editInStock, setEditInStock] = useState<boolean>(true);
+  const [editImage, setEditImage] = useState<string>('');
+  const [editDescription, setEditDescription] = useState('');
+  const [editTags, setEditTags] = useState('');
+  const [isSavingProductEdit, setIsSavingProductEdit] = useState(false);
 
   // Search & Filters
   const [productSearch, setProductSearch] = useState('');
@@ -577,6 +593,91 @@ export default function AdminPage() {
       setTimeout(() => setActionFeedbackMsg(null), 4500);
     } else {
       alert(`Failed to restock product: ${res.error || 'Unknown error'}`);
+    }
+  };
+
+  const openEditProductModal = (product: Product) => {
+    setEditingProduct(product);
+    setEditName(product.name || '');
+    setEditNameSi(product.nameSi || '');
+    setEditCategory(product.category || 'stationery');
+    setEditPrice(product.price ?? '');
+    setEditOriginalPrice(product.originalPrice ?? '');
+    setEditStockCount(product.stockCount ?? 20);
+    setEditInStock(product.inStock ?? true);
+    setEditImage(product.image || '');
+    setEditDescription(product.description || '');
+    setEditTags(product.tags && Array.isArray(product.tags) ? product.tags.join(', ') : '');
+    setIsEditProductModalOpen(true);
+  };
+
+  const handleEditImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      try {
+        const compressed = await compressImageToDataUrl(file, 800, 800, 0.75);
+        setEditImage(compressed);
+      } catch {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setEditImage(reader.result as string);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  };
+
+  const handleSaveProductEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingProduct) return;
+    if (!editName.trim()) {
+      alert('Please enter a product name');
+      return;
+    }
+    const finalPrice = editPrice === '' ? 0 : Number(editPrice);
+    if (finalPrice <= 0) {
+      alert('Please enter a valid selling price');
+      return;
+    }
+
+    setIsSavingProductEdit(true);
+
+    let finalImage = editImage.trim();
+    if (finalImage.startsWith('data:image')) {
+      try {
+        finalImage = await compressImageToDataUrl(finalImage, 800, 800, 0.75);
+      } catch (err) {
+        console.error('Failed to compress image:', err);
+      }
+    }
+
+    const updated: Product = {
+      ...editingProduct,
+      name: editName.trim(),
+      nameSi: editNameSi.trim() || undefined,
+      category: editCategory,
+      price: finalPrice,
+      originalPrice: editOriginalPrice !== '' && Number(editOriginalPrice) > 0 ? Number(editOriginalPrice) : undefined,
+      stockCount: Math.max(0, Number(editStockCount) || 0),
+      inStock: editInStock && (Number(editStockCount) > 0),
+      image: finalImage || editingProduct.image,
+      description: editDescription.trim(),
+      tags: editTags
+        ? editTags.split(',').map((t) => t.trim()).filter(Boolean)
+        : editingProduct.tags || [],
+    };
+
+    const res = await updateProduct(updated);
+    setIsSavingProductEdit(false);
+
+    if (res.success) {
+      loadData();
+      setIsEditProductModalOpen(false);
+      setEditingProduct(null);
+      setActionFeedbackMsg(`✓ Product "${updated.name}" updated successfully and synced to Cloud!`);
+      setTimeout(() => setActionFeedbackMsg(null), 4500);
+    } else {
+      alert(`Failed to update product: ${res.error || 'Unknown error'}`);
     }
   };
 
@@ -2812,15 +2913,24 @@ export default function AdminPage() {
                         className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between shadow-lg"
                       >
                         <div className="flex gap-3.5">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={getProductDisplayImage(p)}
-                            alt={p.name}
-                            className="w-20 h-20 rounded-xl object-cover bg-slate-950 shrink-0 border border-slate-800"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = getCategoryFallbackImage(p.category);
-                            }}
-                          />
+                          <div
+                            onClick={() => openEditProductModal(p)}
+                            className="relative group/thumb cursor-pointer shrink-0"
+                            title="Click to Edit Product & Image"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={getProductDisplayImage(p)}
+                              alt={p.name}
+                              className="w-20 h-20 rounded-xl object-cover bg-slate-950 border border-slate-800 group-hover/thumb:border-purple-500/60 transition"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = getCategoryFallbackImage(p.category);
+                              }}
+                            />
+                            <div className="absolute inset-0 bg-purple-950/75 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center rounded-xl transition text-[11px] text-purple-200 font-bold backdrop-blur-[1px]">
+                              ✏️ Edit
+                            </div>
+                          </div>
                           <div className="min-w-0 flex-1">
                             <span className="text-[10px] uppercase font-bold text-cyan-400 tracking-wider">
                               {p.category.replace('_', ' ')}
@@ -2858,6 +2968,15 @@ export default function AdminPage() {
 
                         <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5 flex-wrap">
+                            <button
+                              onClick={() => openEditProductModal(p)}
+                              className="px-2.5 py-1.5 text-xs rounded-xl font-bold bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 transition flex items-center gap-1 shadow-sm"
+                              title="Edit Product Details & Photo"
+                            >
+                              <EditIcon className="w-3.5 h-3.5" />
+                              <span>Edit</span>
+                            </button>
+
                             <button
                               onClick={() => handleToggleStock(p)}
                               className={`px-2.5 py-1.5 text-xs rounded-xl font-bold transition ${
@@ -4314,6 +4433,290 @@ export default function AdminPage() {
                 )}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* EDIT PRODUCT MODAL */}
+      {isEditProductModalOpen && editingProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in overflow-y-auto"
+          onClick={() => {
+            if (!isSavingProductEdit) {
+              setIsEditProductModalOpen(false);
+              setEditingProduct(null);
+            }
+          }}
+        >
+          <div
+            className="bg-slate-900 border border-purple-500/30 rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 animate-in zoom-in-95 text-white my-8 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center shadow-md">
+                  <EditIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-base text-white">Edit Product Details & Photo</h3>
+                  <p className="text-xs text-slate-400">Update item info, official Atlas photos, pricing & inventory</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={isSavingProductEdit}
+                onClick={() => {
+                  setIsEditProductModalOpen(false);
+                  setEditingProduct(null);
+                }}
+                className="text-slate-400 hover:text-white p-1 transition disabled:opacity-50"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveProductEdit} className="space-y-4">
+              {/* Product Photo & Media Management */}
+              <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-3">
+                <label className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                  <CameraIcon className="w-4 h-4" />
+                  <span>Product Photo / Image</span>
+                </label>
+
+                <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                  <div className="relative group shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={editImage || getCategoryFallbackImage(editCategory)}
+                      alt={editName || 'Product'}
+                      className="w-24 h-24 rounded-2xl object-cover bg-slate-900 border-2 border-purple-500/30 shadow-md"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = getCategoryFallbackImage(editCategory);
+                      }}
+                    />
+                    {editImage && (
+                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-emerald-500/90 text-slate-950 text-[9px] font-black">
+                        Preview
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex-1 w-full space-y-2">
+                    <div>
+                      <label className="text-[11px] text-slate-400 block mb-1">
+                        Image URL (Paste from atlasmyshop.lk or web):
+                      </label>
+                      <input
+                        type="url"
+                        value={editImage}
+                        onChange={(e) => setEditImage(e.target.value)}
+                        placeholder="https://www.atlasmyshop.lk/wp-content/uploads/..."
+                        className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 font-mono"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <label className="flex-1 cursor-pointer">
+                        <span className="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                          <CameraIcon className="w-3.5 h-3.5" />
+                          <span>Upload Local Photo / Take Camera Photo</span>
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleEditImageUpload}
+                        />
+                      </label>
+                      {editImage && (
+                        <button
+                          type="button"
+                          onClick={() => setEditImage('')}
+                          className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-700 hover:border-rose-500/30 text-xs font-bold transition"
+                          title="Clear Image"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[10px] text-slate-500">
+                      💡 Tip: Copy image link from atlasmyshop.lk or upload any high-res photo from your phone/computer.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Product Titles */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300">
+                    Product Title (English) <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    placeholder="e.g. Atlas B5 Book - Single Rule (120 Pages)"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300">
+                    Product Title (Sinhala - විකල්ප නම)
+                  </label>
+                  <input
+                    type="text"
+                    value={editNameSi}
+                    onChange={(e) => setEditNameSi(e.target.value)}
+                    placeholder="e.g. ඇට්ලස් B5 පොත තනි රූල් (පිටු 120)"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+
+              {/* Category */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-300">Product Category</label>
+                <select
+                  value={editCategory}
+                  onChange={(e) => setEditCategory(e.target.value as ProductCategory)}
+                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"
+                >
+                  <option value="stationery">Stationery (Books, Pens, Atlas Items)</option>
+                  <option value="computer">Computer & Tech Accessories</option>
+                  <option value="mobile">Mobile Devices & Phones</option>
+                  <option value="chargers">Cables, Adapters & Power</option>
+                  <option value="school_bundles">School Bundles & Packs</option>
+                </select>
+              </div>
+
+              {/* Pricing Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-950/50 border border-slate-800">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-emerald-400">
+                      Selling Price (Ex-Dealer) <span className="text-rose-400">*</span>
+                    </label>
+                    <span className="text-[10px] text-slate-400">Rs.</span>
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(e.target.value === '' ? '' : Math.max(0, parseFloat(e.target.value)))}
+                    placeholder="e.g. 146.25"
+                    className="w-full px-3.5 py-2 bg-slate-900 border border-emerald-500/30 rounded-xl text-xs font-mono font-bold text-emerald-300 focus:outline-none focus:border-emerald-500"
+                  />
+                  <p className="text-[10px] text-slate-500">The active price customers pay on your website.</p>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-slate-300">
+                      MRP / Original Price (Strikethrough)
+                    </label>
+                    <span className="text-[10px] text-slate-400">Rs.</span>
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={editOriginalPrice}
+                    onChange={(e) => setEditOriginalPrice(e.target.value === '' ? '' : Math.max(0, parseFloat(e.target.value)))}
+                    placeholder="e.g. 195.00"
+                    className="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-slate-300 focus:outline-none focus:border-purple-500"
+                  />
+                  <p className="text-[10px] text-slate-500">Maximum Retail Price shown with strike-through.</p>
+                </div>
+              </div>
+
+              {/* Inventory & Availability */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-950/50 border border-slate-800">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300">Stock Quantity (Units)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={editStockCount}
+                    onChange={(e) => setEditStockCount(Math.max(0, parseInt(e.target.value) || 0))}
+                    className="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+
+                <div className="space-y-1 flex flex-col justify-center">
+                  <label className="text-xs font-bold text-slate-300">Catalog Availability</label>
+                  <label className="flex items-center gap-2 cursor-pointer mt-1">
+                    <input
+                      type="checkbox"
+                      checked={editInStock}
+                      onChange={(e) => setEditInStock(e.target.checked)}
+                      className="w-4 h-4 rounded text-purple-600 focus:ring-purple-500 bg-slate-900 border-slate-700"
+                    />
+                    <span className="text-xs text-slate-300">
+                      Mark as In Stock ({editInStock ? 'Customer can add to cart ✅' : 'Out of Stock ❌'})
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Description */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-300">Description</label>
+                <textarea
+                  rows={2}
+                  value={editDescription}
+                  onChange={(e) => setEditDescription(e.target.value)}
+                  placeholder="High quality 70 GSM paper, manufactured by Atlas..."
+                  className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              {/* Tags */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-300">Tags (comma separated)</label>
+                <input
+                  type="text"
+                  value={editTags}
+                  onChange={(e) => setEditTags(e.target.value)}
+                  placeholder="Atlas, Stationery, CR Book, Single Rule"
+                  className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                <button
+                  type="button"
+                  disabled={isSavingProductEdit}
+                  onClick={() => {
+                    setIsEditProductModalOpen(false);
+                    setEditingProduct(null);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold transition disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSavingProductEdit}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs transition shadow-lg shadow-purple-500/25 disabled:opacity-50 flex items-center gap-1.5"
+                >
+                  {isSavingProductEdit ? (
+                    <span>Saving Changes...</span>
+                  ) : (
+                    <>
+                      <CheckIcon className="w-4 h-4" />
+                      <span>Save Changes & Sync</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
