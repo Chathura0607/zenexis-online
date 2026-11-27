@@ -219,17 +219,19 @@ function formatProductName(rawName, cat) {
 
 const formattedProducts = rawProducts.map((p, idx) => {
   const meta = formatProductName(p.name, p.category);
-  const roundedPrice = Math.round(p.mrp);
-  const originalPrice = Math.round(roundedPrice * 1.05);
+  // Selling price is Ex-Dealer price (our discounted selling price)
+  const sellingPrice = Math.round(p.exDealer * 100) / 100;
+  // Original price is MRP (Maximum Retail Price shown with strikethrough)
+  const originalPrice = Math.round(p.mrp * 100) / 100;
   
   return {
     id: `atlas-${p.code}`,
     name: meta.name,
     nameSi: meta.nameSi,
     category: meta.categoryType,
-    price: roundedPrice,
-    originalPrice: originalPrice > roundedPrice ? originalPrice : undefined,
-    description: `Official genuine ${meta.specs.Brand || 'Atlas'} product. High-grade white paper, superior durability and clear printing. Maximum retail price: Rs. ${roundedPrice}. Islandwide Cash on Delivery available from Zenexis Ambalangoda.`,
+    price: sellingPrice,
+    originalPrice: originalPrice > sellingPrice ? originalPrice : undefined,
+    description: `Official genuine ${meta.specs.Brand || 'Atlas'} product. High-grade white paper, superior durability and clear printing. Special direct dealer price: Rs. ${sellingPrice} (Market MRP: Rs. ${originalPrice}). Islandwide Cash on Delivery available from Zenexis Ambalangoda.`,
     image: meta.image,
     inStock: true,
     stockCount: 50,
@@ -241,7 +243,8 @@ const formattedProducts = rawProducts.map((p, idx) => {
     specs: {
       ...meta.specs,
       'Product Code': p.code,
-      'Wholesale Cost (Ex)': `Rs. ${p.exDealer}`,
+      'Ex-Dealer Price (Selling)': `Rs. ${sellingPrice}`,
+      'Maximum Retail Price (MRP)': `Rs. ${originalPrice}`,
       'Packaging Pack': p.name.includes('-') ? p.name.split('-').pop().trim() : 'Standard',
     }
   };

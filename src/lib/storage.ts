@@ -55,9 +55,32 @@ export const getStoredProducts = (): Product[] => {
     }
     const parsed = JSON.parse(data);
     // If existing local storage has 0 products or outdated empty list, auto-seed with Atlas catalog
-    if (Array.isArray(parsed) && parsed.length === 0 && INITIAL_PRODUCTS.length > 0) {
-      localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
-      return INITIAL_PRODUCTS;
+    if (Array.isArray(parsed)) {
+      if (parsed.length === 0 && INITIAL_PRODUCTS.length > 0) {
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
+        return INITIAL_PRODUCTS;
+      }
+      // If cached Atlas products have old prices, auto-update to new Ex-Dealer selling prices
+      const firstAtlas = parsed.find((p: Product) => p.id === 'atlas-509531');
+      if (firstAtlas && firstAtlas.price !== 48.75) {
+        const atlasMap = new Map<string, Product>();
+        ATLAS_CATALOG_PRODUCTS.forEach((p) => atlasMap.set(p.id, p));
+        const refreshed = parsed.map((p: Product) => {
+          const cat = atlasMap.get(p.id);
+          if (cat) {
+            return {
+              ...p,
+              price: cat.price,
+              originalPrice: cat.originalPrice,
+              specs: cat.specs,
+              description: cat.description,
+            };
+          }
+          return p;
+        });
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(refreshed));
+        return refreshed;
+      }
     }
     return parsed;
   } catch {
