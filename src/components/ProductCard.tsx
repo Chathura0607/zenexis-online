@@ -131,11 +131,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         <div>
           {/* Rating */}
           <div className="flex items-center gap-1 mb-1 sm:mb-1.5">
-            <div className="flex text-amber-400">
-              <StarIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5 fill-amber-400" />
-            </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">{product.rating}</span>
-            <span className="text-[9px] sm:text-[10px] text-slate-400 dark:text-slate-500">({product.reviewsCount})</span>
+            {product.reviewsCount && product.reviewsCount > 0 ? (
+              <>
+                <div className="flex text-amber-400">
+                  <StarIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5 fill-amber-400" />
+                </div>
+                <span className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">
+                  {product.rating}
+                </span>
+                <span className="text-[9px] sm:text-[10px] text-slate-400 dark:text-slate-500">
+                  ({product.reviewsCount})
+                </span>
+              </>
+            ) : (
+              <div className="flex items-center gap-1 text-slate-400 dark:text-slate-500">
+                <StarIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-300 dark:text-slate-700" />
+                <span className="text-[9px] sm:text-[10px] font-medium">0 reviews</span>
+              </div>
+            )}
             {product.isSchoolSeason && (
               <span className="ml-auto text-[9px] sm:text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.2 rounded border border-amber-500/20">
                 School Pack

@@ -190,11 +190,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                 {/* Rating & Stock Status */}
                 <div className="flex flex-wrap items-center gap-3 mt-3">
-                  <div className="flex items-center gap-1.5 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20 text-amber-500">
-                    <StarIcon className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    <span className="text-xs font-black text-slate-800 dark:text-slate-100">{currentRating}</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">({totalReviewsCount} reviews)</span>
-                  </div>
+                  {totalReviewsCount > 0 ? (
+                    <div className="flex items-center gap-1.5 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20 text-amber-500">
+                      <StarIcon className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      <span className="text-xs font-black text-slate-800 dark:text-slate-100">{currentRating}</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">({totalReviewsCount} reviews)</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/60 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400">
+                      <StarIcon className="w-4 h-4 text-slate-400 dark:text-slate-600" />
+                      <span className="text-xs font-medium">0 Customer Reviews</span>
+                    </div>
+                  )}
 
                   {product.inStock ? (
                     product.stockCount <= 5 ? (

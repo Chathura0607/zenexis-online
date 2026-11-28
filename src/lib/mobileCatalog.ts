@@ -28,8 +28,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -64,8 +64,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -100,8 +100,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -136,8 +136,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -172,8 +172,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -208,8 +208,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -244,8 +244,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -280,8 +280,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "specs": {
       "Brand": "Samsung",
@@ -316,8 +316,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -352,8 +352,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -388,8 +388,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -424,8 +424,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -460,8 +460,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -496,8 +496,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -532,8 +532,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -568,8 +568,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -604,8 +604,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -640,8 +640,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -676,8 +676,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -712,8 +712,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -748,8 +748,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -784,8 +784,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -820,8 +820,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -856,8 +856,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -892,8 +892,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -928,8 +928,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -964,8 +964,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1000,8 +1000,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "25GB",
       "12GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1036,8 +1036,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1072,8 +1072,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1108,8 +1108,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1144,8 +1144,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1180,8 +1180,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "9GB",
       "5GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1216,8 +1216,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "9GB",
       "5GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1252,8 +1252,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "9GB",
       "5GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1288,8 +1288,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "9GB",
       "5GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1324,8 +1324,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1360,8 +1360,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1396,8 +1396,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1432,8 +1432,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1468,8 +1468,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1504,8 +1504,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1540,8 +1540,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1576,8 +1576,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1612,8 +1612,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1648,8 +1648,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1684,8 +1684,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1720,8 +1720,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1756,8 +1756,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1792,8 +1792,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1828,8 +1828,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1864,8 +1864,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "11GB",
       "5GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1900,8 +1900,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "11GB",
       "5GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1936,8 +1936,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -1972,8 +1972,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2008,8 +2008,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2044,8 +2044,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2080,8 +2080,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2116,8 +2116,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2152,8 +2152,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2188,8 +2188,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2224,8 +2224,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2260,8 +2260,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2296,8 +2296,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2332,8 +2332,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2368,8 +2368,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "1GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2404,8 +2404,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2440,8 +2440,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2476,8 +2476,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2512,8 +2512,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2548,8 +2548,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2584,8 +2584,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Samsung",
@@ -2620,8 +2620,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2656,8 +2656,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2692,8 +2692,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "258GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2728,8 +2728,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2764,8 +2764,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "24GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2800,8 +2800,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2836,8 +2836,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2872,8 +2872,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2908,8 +2908,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2944,8 +2944,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -2980,8 +2980,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3016,8 +3016,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3052,8 +3052,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3088,8 +3088,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3124,8 +3124,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3160,8 +3160,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3196,8 +3196,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "32GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3232,8 +3232,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Blackview",
@@ -3268,8 +3268,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3304,8 +3304,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3340,8 +3340,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3376,8 +3376,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3412,8 +3412,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3448,8 +3448,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Coolpad",
@@ -3484,8 +3484,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Greentel",
@@ -3520,8 +3520,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Greentel",
@@ -3556,8 +3556,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Greentel",
@@ -3592,8 +3592,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Greentel",
@@ -3628,8 +3628,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "HMD",
@@ -3664,8 +3664,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "HMD",
@@ -3700,8 +3700,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "HMD",
@@ -3734,8 +3734,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR 90"
     ],
-    "rating": 4.9,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3767,8 +3767,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X8b"
     ],
-    "rating": 4.6,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3800,8 +3800,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR 90 Lite"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3833,8 +3833,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X7b"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3866,8 +3866,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X5 Plus"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3901,8 +3901,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3937,8 +3937,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -3971,8 +3971,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X5b"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4004,8 +4004,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X9b"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4037,8 +4037,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X6b"
     ],
-    "rating": 4.6,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4072,8 +4072,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "26GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4108,8 +4108,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4142,8 +4142,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR Pad X9"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4175,8 +4175,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR Pad X8a"
     ],
-    "rating": 4.6,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4210,8 +4210,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4244,8 +4244,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR Magic 6 Pro"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4278,8 +4278,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "HONOR Magic V3 5G",
       "12GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4312,8 +4312,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "HONOR X5b Plus"
     ],
-    "rating": 4.6,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4346,8 +4346,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "HONOR 200 5G +",
       "12GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4382,8 +4382,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4418,8 +4418,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4454,8 +4454,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4490,8 +4490,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4526,8 +4526,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4562,8 +4562,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4598,8 +4598,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4634,8 +4634,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4670,8 +4670,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4706,8 +4706,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4742,8 +4742,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4778,8 +4778,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4814,8 +4814,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4850,8 +4850,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4886,8 +4886,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4922,8 +4922,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4958,8 +4958,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -4994,8 +4994,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5030,8 +5030,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5066,8 +5066,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5102,8 +5102,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5138,8 +5138,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5174,8 +5174,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5210,8 +5210,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Honor",
@@ -5246,8 +5246,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5282,8 +5282,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5318,8 +5318,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5354,8 +5354,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5390,8 +5390,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "256GB",
       "8GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5426,8 +5426,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5462,8 +5462,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5498,8 +5498,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5534,8 +5534,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5570,8 +5570,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5606,8 +5606,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5642,8 +5642,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5678,8 +5678,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5714,8 +5714,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5750,8 +5750,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5786,8 +5786,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5822,8 +5822,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5858,8 +5858,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5894,8 +5894,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5930,8 +5930,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Infinix",
@@ -5966,8 +5966,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Itel",
@@ -6002,8 +6002,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6038,8 +6038,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6074,8 +6074,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6110,8 +6110,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6146,8 +6146,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6180,8 +6180,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "Motorola G35"
     ],
-    "rating": 4.6,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6215,8 +6215,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6251,8 +6251,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6287,8 +6287,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6323,8 +6323,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6359,8 +6359,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6395,8 +6395,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Motorola",
@@ -6431,8 +6431,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nokia",
@@ -6467,8 +6467,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nokia",
@@ -6503,8 +6503,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6539,8 +6539,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6575,8 +6575,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6611,8 +6611,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6647,8 +6647,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6683,8 +6683,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6719,8 +6719,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6755,8 +6755,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6791,8 +6791,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6827,8 +6827,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6863,8 +6863,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6899,8 +6899,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6935,8 +6935,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -6971,8 +6971,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -7007,8 +7007,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nothing",
@@ -7043,8 +7043,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7079,8 +7079,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7114,8 +7114,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Nubia V80 Plus – +",
       "4GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7149,8 +7149,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Nubia V80 Plus – +",
       "8GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7185,8 +7185,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7221,8 +7221,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Nubia",
@@ -7257,8 +7257,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7293,8 +7293,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7329,8 +7329,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7365,8 +7365,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7401,8 +7401,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7437,8 +7437,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7473,8 +7473,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7509,8 +7509,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "One Plus",
@@ -7545,8 +7545,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "3GB",
       "4GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7581,8 +7581,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7617,8 +7617,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7653,8 +7653,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7689,8 +7689,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7725,8 +7725,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7761,8 +7761,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "3GB",
       "4GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7797,8 +7797,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7833,8 +7833,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7869,8 +7869,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7905,8 +7905,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7941,8 +7941,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -7977,8 +7977,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8013,8 +8013,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8049,8 +8049,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8085,8 +8085,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8121,8 +8121,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8157,8 +8157,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "OPPO",
@@ -8193,8 +8193,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8229,8 +8229,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8265,8 +8265,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8301,8 +8301,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8337,8 +8337,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8373,8 +8373,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8409,8 +8409,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8445,8 +8445,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8481,8 +8481,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8517,8 +8517,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8553,8 +8553,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8589,8 +8589,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8625,8 +8625,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8661,8 +8661,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8697,8 +8697,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8733,8 +8733,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8769,8 +8769,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8805,8 +8805,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8841,8 +8841,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8877,8 +8877,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8913,8 +8913,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8949,8 +8949,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -8985,8 +8985,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oscal",
@@ -9018,8 +9018,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "Installment Plan",
       "OUKITEL RT8"
     ],
-    "rating": 4.9,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oukitel",
@@ -9053,8 +9053,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oukitel",
@@ -9089,8 +9089,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Oukitel",
@@ -9125,8 +9125,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9161,8 +9161,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9197,8 +9197,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9233,8 +9233,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9269,8 +9269,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9305,8 +9305,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9341,8 +9341,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9377,8 +9377,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9413,8 +9413,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9449,8 +9449,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9485,8 +9485,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9521,8 +9521,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9557,8 +9557,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9593,8 +9593,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9629,8 +9629,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9665,8 +9665,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Realme",
@@ -9701,8 +9701,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Softlogic",
@@ -9737,8 +9737,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Softlogic",
@@ -9773,8 +9773,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "128GB",
       "6GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9809,8 +9809,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9845,8 +9845,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9881,8 +9881,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9917,8 +9917,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9953,8 +9953,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -9989,8 +9989,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10025,8 +10025,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10061,8 +10061,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10097,8 +10097,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10133,8 +10133,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10169,8 +10169,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10205,8 +10205,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10241,8 +10241,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10277,8 +10277,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10313,8 +10313,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Tecno",
@@ -10349,8 +10349,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "UMIDIGI",
@@ -10385,8 +10385,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "UMIDIGI",
@@ -10421,8 +10421,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "UMIDIGI",
@@ -10457,8 +10457,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "UMIDIGI",
@@ -10493,8 +10493,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "UMIDIGI",
@@ -10529,8 +10529,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10565,8 +10565,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10601,8 +10601,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10637,8 +10637,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10673,8 +10673,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10709,8 +10709,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10745,8 +10745,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10781,8 +10781,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10816,8 +10816,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "vivo Y21d - 6-",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10851,8 +10851,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "vivo Y21d - 6-",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10887,8 +10887,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10923,8 +10923,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "16GB",
       "512GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10959,8 +10959,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -10995,8 +10995,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11031,8 +11031,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11067,8 +11067,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11103,8 +11103,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11139,8 +11139,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11175,8 +11175,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11211,8 +11211,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11247,8 +11247,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11283,8 +11283,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "vivo",
@@ -11319,8 +11319,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "wiko",
@@ -11355,8 +11355,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "wiko",
@@ -11391,8 +11391,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11427,8 +11427,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11463,8 +11463,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11499,8 +11499,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11535,8 +11535,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11571,8 +11571,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11607,8 +11607,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11643,8 +11643,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11679,8 +11679,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11715,8 +11715,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11751,8 +11751,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11787,8 +11787,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11823,8 +11823,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11859,8 +11859,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11895,8 +11895,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11931,8 +11931,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -11967,8 +11967,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12003,8 +12003,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12039,8 +12039,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12075,8 +12075,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12111,8 +12111,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12147,8 +12147,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12183,8 +12183,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12219,8 +12219,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12255,8 +12255,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12291,8 +12291,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12327,8 +12327,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12363,8 +12363,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12399,8 +12399,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12435,8 +12435,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12471,8 +12471,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12507,8 +12507,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12543,8 +12543,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12579,8 +12579,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "12GB",
       "512GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 8,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12615,8 +12615,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 9,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12651,8 +12651,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 10,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12687,8 +12687,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 11,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12723,8 +12723,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12759,8 +12759,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12795,8 +12795,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12831,8 +12831,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12867,8 +12867,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "6GB",
       "256GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12903,8 +12903,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12939,8 +12939,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "8GB",
       "256GB"
     ],
-    "rating": 4.6,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "Xiaomi",
@@ -12975,8 +12975,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "ZTE",
@@ -13011,8 +13011,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "64GB"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "ZTE",
@@ -13047,8 +13047,8 @@ export const MOBILE_CATALOG_PRODUCTS: Product[] = [
       "4GB",
       "128GB"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "specs": {
       "Brand": "ZTE",

@@ -24,8 +24,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -55,8 +55,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -86,8 +86,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -117,8 +117,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 5,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -148,8 +148,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -179,8 +179,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -210,8 +210,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -241,8 +241,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 5,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -272,8 +272,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -303,8 +303,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -334,8 +334,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -366,8 +366,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -398,8 +398,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -430,8 +430,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -462,8 +462,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -494,8 +494,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -526,8 +526,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -558,8 +558,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -590,8 +590,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -622,8 +622,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -654,8 +654,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -686,8 +686,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -718,8 +718,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -749,8 +749,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -780,8 +780,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -811,8 +811,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -842,8 +842,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -873,8 +873,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -904,8 +904,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -935,8 +935,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -966,8 +966,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -997,8 +997,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Kadairi",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1028,8 +1028,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Kadairi",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1059,8 +1059,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Blank Page",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1090,8 +1090,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1121,8 +1121,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1152,8 +1152,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1183,8 +1183,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Double Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1214,8 +1214,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Double Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1245,8 +1245,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1276,8 +1276,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1310,8 +1310,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.8,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1344,8 +1344,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.9,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1378,8 +1378,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 5,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1412,8 +1412,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.7,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1444,8 +1444,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.8,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1476,8 +1476,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.9,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1508,8 +1508,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 5,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1540,8 +1540,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Botany Book",
       "Practical"
     ],
-    "rating": 4.7,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1572,8 +1572,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1604,8 +1604,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1636,8 +1636,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 5,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1668,8 +1668,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.7,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1700,8 +1700,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1732,8 +1732,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1764,8 +1764,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 5,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1796,8 +1796,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.7,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1828,8 +1828,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1861,8 +1861,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1892,8 +1892,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 5,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1923,8 +1923,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.7,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1954,8 +1954,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -1985,8 +1985,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2016,8 +2016,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 5,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2047,8 +2047,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2078,8 +2078,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2109,8 +2109,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2140,8 +2140,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 5,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2171,8 +2171,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2203,8 +2203,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 4.8,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2235,8 +2235,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 4.9,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2267,8 +2267,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 5,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2299,8 +2299,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 4.7,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2331,8 +2331,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 4.8,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2363,8 +2363,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Notepad",
       "Pocket Pad"
     ],
-    "rating": 4.9,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2394,8 +2394,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 5,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2425,8 +2425,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2456,8 +2456,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2487,8 +2487,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2518,8 +2518,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 5,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2549,8 +2549,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2580,8 +2580,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2611,8 +2611,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2643,8 +2643,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2675,8 +2675,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2707,8 +2707,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2739,8 +2739,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2771,8 +2771,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2803,8 +2803,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2835,8 +2835,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2867,8 +2867,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2898,8 +2898,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 5,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2929,8 +2929,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Drawing Book",
       "Art Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2961,8 +2961,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -2993,8 +2993,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3025,8 +3025,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 5,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3057,8 +3057,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.7,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3089,8 +3089,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.8,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3121,8 +3121,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.9,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3153,8 +3153,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 5,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3185,8 +3185,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Practical Book",
       "Primary School"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3216,8 +3216,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3247,8 +3247,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3278,8 +3278,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 5,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3309,8 +3309,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "Exercise Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3341,8 +3341,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3373,8 +3373,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3405,8 +3405,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3437,8 +3437,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3469,8 +3469,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3501,8 +3501,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3533,8 +3533,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 5,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3565,8 +3565,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "CR Book",
       "Counter Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3596,8 +3596,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3627,8 +3627,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3658,8 +3658,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3689,8 +3689,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3720,8 +3720,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3751,8 +3751,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3782,8 +3782,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3813,8 +3813,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Square Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3844,8 +3844,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.8,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3875,8 +3875,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.9,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3906,8 +3906,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 5,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3937,8 +3937,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Single Rule",
       "B5 Book"
     ],
-    "rating": 4.7,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -3969,8 +3969,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.8,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4002,8 +4002,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.9,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4035,8 +4035,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 5,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4068,8 +4068,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.7,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4101,8 +4101,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.8,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4134,8 +4134,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.9,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4167,8 +4167,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 5,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4200,8 +4200,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.7,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4233,8 +4233,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.8,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4266,8 +4266,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.9,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4299,8 +4299,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 5,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4332,8 +4332,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "A4 Ream",
       "Printing"
     ],
-    "rating": 4.7,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4365,8 +4365,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.8,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4398,8 +4398,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.9,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4430,8 +4430,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 5,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4462,8 +4462,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.7,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4494,8 +4494,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.8,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4526,8 +4526,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.9,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4558,8 +4558,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 5,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4590,8 +4590,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.7,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4621,8 +4621,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.8,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4653,8 +4653,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.9,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4685,8 +4685,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 5,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4717,8 +4717,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.7,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4749,8 +4749,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.8,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4781,8 +4781,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.9,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4813,8 +4813,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 5,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4845,8 +4845,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.7,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4877,8 +4877,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.8,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4909,8 +4909,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Foolscap",
       "Maps"
     ],
-    "rating": 4.9,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4942,8 +4942,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -4974,8 +4974,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5006,8 +5006,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5038,8 +5038,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5070,8 +5070,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5102,8 +5102,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5134,8 +5134,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5166,8 +5166,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5198,8 +5198,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5231,8 +5231,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5263,8 +5263,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5295,8 +5295,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5327,8 +5327,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5359,8 +5359,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5391,8 +5391,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5423,8 +5423,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5456,8 +5456,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5489,8 +5489,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5522,8 +5522,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5555,8 +5555,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5588,8 +5588,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5621,8 +5621,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5654,8 +5654,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5687,8 +5687,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5720,8 +5720,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5753,8 +5753,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5785,8 +5785,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5818,8 +5818,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5850,8 +5850,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 20,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5882,8 +5882,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 21,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5914,8 +5914,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 22,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5947,8 +5947,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 23,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -5979,8 +5979,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 24,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6011,8 +6011,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 25,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6043,8 +6043,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 26,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6075,8 +6075,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 27,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6107,8 +6107,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 5,
-    "reviewsCount": 28,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6139,8 +6139,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.7,
-    "reviewsCount": 29,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6171,8 +6171,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.8,
-    "reviewsCount": 30,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6203,8 +6203,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Preschool",
       "Early Learning"
     ],
-    "rating": 4.9,
-    "reviewsCount": 31,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": false,
     "isSchoolSeason": true,
     "specs": {
@@ -6234,8 +6234,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 5,
-    "reviewsCount": 32,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6266,8 +6266,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.7,
-    "reviewsCount": 33,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6298,8 +6298,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.8,
-    "reviewsCount": 34,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6330,8 +6330,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.9,
-    "reviewsCount": 35,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6362,8 +6362,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 5,
-    "reviewsCount": 36,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6394,8 +6394,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.7,
-    "reviewsCount": 12,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6426,8 +6426,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.8,
-    "reviewsCount": 13,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6458,8 +6458,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.9,
-    "reviewsCount": 14,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6490,8 +6490,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 5,
-    "reviewsCount": 15,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6522,8 +6522,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.7,
-    "reviewsCount": 16,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6554,8 +6554,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.8,
-    "reviewsCount": 17,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6586,8 +6586,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 4.9,
-    "reviewsCount": 18,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {
@@ -6618,8 +6618,8 @@ export const ATLAS_CATALOG_PRODUCTS: Product[] = [
       "Backpack",
       "Atlas Active Fit"
     ],
-    "rating": 5,
-    "reviewsCount": 19,
+    "rating": 0,
+    "reviewsCount": 0,
     "isFeatured": true,
     "isSchoolSeason": true,
     "specs": {

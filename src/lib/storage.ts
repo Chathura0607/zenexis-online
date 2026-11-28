@@ -118,6 +118,18 @@ export const getStoredProducts = (): Product[] => {
         return fixed;
       }
 
+      // Reset simulated/fake reviews and ratings to 0 on all catalog products
+      if (!localStorage.getItem('zenexis_ratings_reset_v2')) {
+        const cleared = parsed.map((p: Product) => ({
+          ...p,
+          rating: 0,
+          reviewsCount: 0,
+        }));
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(cleared));
+        localStorage.setItem('zenexis_ratings_reset_v2', 'true');
+        return cleared;
+      }
+
       // Ensure all base products from INITIAL_PRODUCTS (both 208 Atlas & 364 Mobiles = 572) exist in client storage
       const existingIds = new Set(parsed.map((p: Product) => p.id));
       const missingBase = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id));
@@ -256,12 +268,18 @@ export const syncProductsWithFirestore = async (): Promise<Product[]> => {
           productMap.set(p.id, {
             ...existing,
             ...p,
+            rating: 0,
+            reviewsCount: 0,
             category: correctedCategory,
             image: p.image && p.image.trim().length > 5 ? p.image : existing.image,
             specs: { ...existing.specs, ...p.specs },
           });
         } else {
-          productMap.set(p.id, p);
+          productMap.set(p.id, {
+            ...p,
+            rating: 0,
+            reviewsCount: 0,
+          });
         }
       });
 
