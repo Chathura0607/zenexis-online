@@ -59,6 +59,9 @@ import {
   setupInitialAdmin,
   verifyAdminLogin,
   changeAdminPassword,
+  createAdminSession,
+  verifyAdminSession,
+  destroyAdminSession,
 } from '@/lib/security';
 import { compressImageToDataUrl } from '@/lib/imageUtils';
 
@@ -242,10 +245,10 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    // Check session auth
-    if (sessionStorage.getItem('zenexis_admin_auth') === 'true') {
-      setIsAuthenticated(true);
-    }
+    // Check session auth using cryptographic signature verification
+    verifyAdminSession().then((isValid) => {
+      setIsAuthenticated(isValid);
+    });
 
     // Check if initial admin account is setup
     const checkAdminSecurity = async () => {
@@ -327,8 +330,8 @@ export default function AdminPage() {
 
         const res = await setupInitialAdmin(cleanEmail, adminPassword);
         if (res.success) {
+          await createAdminSession(cleanEmail);
           setIsAuthenticated(true);
-          sessionStorage.setItem('zenexis_admin_auth', 'true');
           setIsFirstTimeSetup(false);
           setAdminPassword('');
           setConfirmPassword('');
@@ -338,8 +341,8 @@ export default function AdminPage() {
       } else {
         const res = await verifyAdminLogin(adminEmail, adminPassword);
         if (res.success) {
+          await createAdminSession(adminEmail);
           setIsAuthenticated(true);
-          sessionStorage.setItem('zenexis_admin_auth', 'true');
           setAdminPassword('');
         } else if (res.isSetupNeeded) {
           setIsFirstTimeSetup(true);
@@ -397,7 +400,7 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    sessionStorage.removeItem('zenexis_admin_auth');
+    destroyAdminSession();
   };
 
   // AI Gemini Key management

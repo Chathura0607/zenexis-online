@@ -18,6 +18,7 @@ import {
   batchSaveProductsToFirestore,
 } from './firebase';
 import { compressImageToDataUrl } from './imageUtils';
+import { sanitizeInput } from './security';
 
 const KEYS = {
   PRODUCTS: 'zenexis_products_v2',
@@ -503,6 +504,10 @@ export const createOrder = (orderData: Omit<Order, 'id' | 'orderNumber' | 'creat
 
   const newOrder: Order = {
     ...orderData,
+    customerName: sanitizeInput(orderData.customerName),
+    phone: sanitizeInput(orderData.phone),
+    address: orderData.address ? sanitizeInput(orderData.address) : undefined,
+    city: orderData.city ? sanitizeInput(orderData.city) : undefined,
     id: `ord-${Date.now()}`,
     orderNumber,
     createdAt: now,
@@ -728,6 +733,10 @@ export const createSchoolRequest = (
 
   const newRequest: SchoolListRequest = {
     ...requestData,
+    customerName: sanitizeInput(requestData.customerName),
+    phone: sanitizeInput(requestData.phone),
+    schoolName: requestData.schoolName ? sanitizeInput(requestData.schoolName) : undefined,
+    notes: requestData.notes ? sanitizeInput(requestData.notes) : undefined,
     id: `sch-${Date.now()}`,
     requestNumber,
     createdAt: now,
@@ -934,6 +943,9 @@ export const addProductReview = (
 ): ProductReview => {
   const newReview: ProductReview = {
     ...reviewData,
+    customerName: sanitizeInput(reviewData.customerName),
+    city: reviewData.city ? sanitizeInput(reviewData.city) : undefined,
+    comment: sanitizeInput(reviewData.comment),
     id: `rev-${Date.now()}`,
     createdAt: new Date().toISOString(),
   };

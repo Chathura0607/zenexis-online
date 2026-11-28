@@ -257,6 +257,150 @@ export async function changeAdminPassword(
   return { success: true };
 }
 
+// --- ADMIN CRYPTOGRAPHIC SESSION MANAGEMENT ---
+const ADMIN_SESSION_KEY = 'zenexis_admin_session_v3';
+
+export interface AdminSession {
+  token: string;
+  email: string;
+  issuedAt: number;
+  expiresAt: number;
+  signature: string;
+}
+
+/**
+ * Generate a cryptographically signed admin session token.
+ * Valid for 8 hours. Prevents simple localStorage/sessionStorage tampering from DevTools console.
+ */
+export async function createAdminSession(email: string): Promise<string> {
+  if (typeof window === 'undefined') return '';
+  const creds = await getAdminCredentials();
+  const salt = creds?.salt || 'zenexis_admin_salt_sec';
+  
+  const token = generateSalt(32);
+  const issuedAt = Date.now();
+  const expiresAt = issuedAt + 8 * 60 * 60 * 1000; // 8 hours validity
+  
+  // Signature = SHA-256(token + email + issuedAt + expiresAt + salt + PEPPER)
+  const signature = await hashPasswordWithSalt(`${token}:${email}:${issuedAt}:${expiresAt}`, salt);
+  
+  const session: AdminSession = {
+    token,
+    email,
+    issuedAt,
+    expiresAt,
+    signature,
+  };
+  
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+  // Clean up any legacy simple boolean keys
+  sessionStorage.removeItem('zenexis_admin_auth');
+  return token;
+}
+
+/**
+ * Cryptographically verify active admin session in sessionStorage.
+ * If signature fails or expired, destroys session and returns false.
+ */
+export async function verifyAdminSession(): Promise<boolean> {
+  if (typeof window === 'undefined') return false;
+  
+  // Clean up legacy insecure key if someone injected it
+  sessionStorage.removeItem('zenexis_admin_auth');
+  
+  const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+  if (!raw) return false;
+  
+  try {
+    const session: AdminSession = JSON.parse(raw);
+    if (!session || !session.token || !session.signature || !session.expiresAt) {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return false;
+    }
+    
+    // Check expiry
+    if (Date.now() > session.expiresAt) {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return false;
+    }
+    
+    // Verify cryptographic signature against master credentials
+    const creds = await getAdminCredentials();
+    const salt = creds?.salt || 'zenexis_admin_salt_sec';
+    const expectedSig = await hashPasswordWithSalt(
+      `${session.token}:${session.email}:${session.issuedAt}:${session.expiresAt}`,
+      salt
+    );
+    
+    if (expectedSig !== session.signature) {
+      // Signature mismatch - tampering detected in console!
+      console.warn('⚠️ Security Alert: Unauthorized admin session token tampering detected.');
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return false;
+    }
+    
+    return true;
+  } catch {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    return false;
+  }
+}
+
+/**
+ * Destroy admin session on logout
+ */
+export function destroyAdminSession(): void {
+  if (typeof window !== 'undefined') {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    sessionStorage.removeItem('zenexis_admin_auth');
+  }
+}
+
+/**
+ * Initialize Client-Side DevTools Console Protection Banner
+ * Protects users against Self-XSS attacks where scam scripts are pasted into console.
+ */
+export function initConsoleSecurityGuard(): void {
+  if (typeof window === 'undefined') return;
+  // Run once per window load
+  if ((window as any).__zenexis_guard_initialized) return;
+  (window as any).__zenexis_guard_initialized = true;
+
+  try {
+    const titleStyle = 'color: #ef4444; font-size: 26px; font-weight: 900; -webkit-text-stroke: 1px black; padding: 4px;';
+    const subTitleStyle = 'color: #f59e0b; font-size: 14px; font-weight: 800; padding: 2px 0;';
+    const textStyle = 'color: #cbd5e1; font-size: 12px; line-height: 1.5;';
+    const warningBadge = 'background: #dc2626; color: #ffffff; font-weight: bold; padding: 2px 6px; border-radius: 4px;';
+
+    console.log('%c🛑 STOP! / අවවාදයයි!', titleStyle);
+    console.log('%c⚠️ ATTENTION: DO NOT PASTE ANY SCRIPTS OR CODE HERE!', subTitleStyle);
+    console.log(
+      '%cThis browser feature is intended for software developers only.\n' +
+      'If someone told you to copy and paste code here to "hack" the website, obtain free discounts, or access hidden features, %cIT IS A SCAM%c.\n' +
+      'Executing untrusted scripts can compromise your personal data, customer orders, and credentials.\n\n' +
+      'මෙම Browser Console එකෙහි කිසිදු script හෝ code එකක් copy-paste නොකරන්න! එය ඔබගේ ගිණුමේ දත්ත හෝ තොරතුරු සොරකම් කිරීමට කරන වංචාවකි.',
+      textStyle,
+      warningBadge,
+      textStyle
+    );
+  } catch {}
+}
+
+/**
+ * Sanitize untrusted input strings to prevent XSS (Cross-Site Scripting)
+ */
+export function sanitizeInput(input: string): string {
+  if (!input || typeof input !== 'string') return '';
+  return input
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/javascript:/gi, '')
+    .replace(/onload\s*=/gi, '')
+    .replace(/onerror\s*=/gi, '')
+    .replace(/onclick\s*=/gi, '')
+    .replace(/[<>]/g, (char) => (char === '<' ? '&lt;' : '&gt;'))
+    .trim();
+}
+
 // --- CUSTOMER / USER AUTHENTICATION & HASHING ---
 
 export interface CustomerAccount {

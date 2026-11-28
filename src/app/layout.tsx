@@ -156,6 +156,23 @@ export default function RootLayout({
             }),
           }}
         />
+        {/* Anti-Tampering & Console Self-XSS Security Guard */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var t = 'color: #ef4444; font-size: 26px; font-weight: 900; -webkit-text-stroke: 1px black;';
+                  var s = 'color: #f59e0b; font-size: 14px; font-weight: bold;';
+                  var w = 'color: #cbd5e1; font-size: 12px; line-height: 1.6;';
+                  console.log('%c🛑 STOP! / අවවාදයයි!', t);
+                  console.log('%c⚠️ DO NOT PASTE ANY SCRIPTS OR CODE HERE!', s);
+                  console.log('%cThis browser console is intended for software developers only.\\nIf someone told you to copy and paste code here to "hack" the site, unlock admin access, or get discounts, IT IS A SCAM.\\nExecuting untrusted scripts can compromise your personal data, customer orders, and credentials.\\n\\nමෙම Browser Console එකෙහි කිසිදු script හෝ code එකක් copy-paste නොකරන්න! එය ඔබගේ ගිණුමේ දත්ත හෝ තොරතුරු සොරකම් කිරීමට කරන වංචාවකි.', w);
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body className="min-h-full bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 antialiased font-sans selection:bg-cyan-500 selection:text-white transition-colors duration-200">
         <PWAInstallPrompt />
