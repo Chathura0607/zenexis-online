@@ -26,7 +26,6 @@ import {
   BarChartIcon,
   BookOpenIcon,
   EditIcon,
-  SmartphoneIcon,
 } from '@/components/icons';
 import { Product, Order, SchoolListRequest, ProductCategory, OrderStatus, StudyResource, StudyResourceCategory } from '@/types';
 import {
@@ -35,11 +34,10 @@ import {
   addProduct,
   updateProduct,
   deleteProduct,
-  syncAtlasCatalog,
-  syncMobileCatalog,
-  syncAllCatalogs,
   getStoredOrders,
   updateOrderStatus,
+  deleteOrder,
+  clearCancelledOrders,
   getStoredSchoolRequests,
   updateSchoolRequest,
   addNotification,
@@ -105,9 +103,6 @@ export default function AdminPage() {
 
   // Data
   const [products, setProducts] = useState<Product[]>([]);
-  const [isSyncingAtlas, setIsSyncingAtlas] = useState(false);
-  const [isSyncingMobiles, setIsSyncingMobiles] = useState(false);
-  const [isSyncingAll, setIsSyncingAll] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [schoolRequests, setSchoolRequests] = useState<SchoolListRequest[]>([]);
   const [studyResources, setStudyResources] = useState<StudyResource[]>([]);
@@ -228,46 +223,22 @@ export default function AdminPage() {
     }
   };
 
-  const handleSyncAtlasCatalog = async () => {
-    setIsSyncingAtlas(true);
-    try {
-      const res = await syncAtlasCatalog();
-      loadData();
-      alert(`✅ Atlas Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products from the September 2026 Price List into your store database.`);
-    } catch (err) {
-      console.error(err);
-      alert('Failed to sync Atlas catalog.');
-    } finally {
-      setIsSyncingAtlas(false);
+  const handleDeleteOrder = async (orderId: string, orderNumber: string) => {
+    if (!confirm(`Are you sure you want to permanently delete order #${orderNumber}?`)) {
+      return;
     }
+    await deleteOrder(orderId);
+    loadData();
   };
 
-  const handleSyncMobileCatalog = async () => {
-    setIsSyncingMobiles(true);
-    try {
-      const res = await syncMobileCatalog();
-      loadData();
-      alert(`✅ Mobile Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products (including ${res.added} new phone models) into your store database.`);
-    } catch (err) {
-      console.error(err);
-      alert('Failed to sync Mobile catalog.');
-    } finally {
-      setIsSyncingMobiles(false);
+  const handleClearCancelledOrders = async () => {
+    const cancelledCount = orders.filter((o) => o.status === 'cancelled').length;
+    if (cancelledCount === 0) return;
+    if (!confirm(`Are you sure you want to permanently remove all ${cancelledCount} cancelled orders?`)) {
+      return;
     }
-  };
-
-  const handleSyncAllCatalogs = async () => {
-    setIsSyncingAll(true);
-    try {
-      const res = await syncAllCatalogs();
-      loadData();
-      alert(`✅ Complete Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products (208 Atlas Stationery + 364 Mobile Devices) into your store database and synced to Cloud.`);
-    } catch (err) {
-      console.error(err);
-      alert('Failed to sync all catalogs.');
-    } finally {
-      setIsSyncingAll(false);
-    }
+    await clearCancelledOrders();
+    loadData();
   };
 
   useEffect(() => {
@@ -2270,6 +2241,18 @@ export default function AdminPage() {
                   <span>{isRefreshingCloud ? 'Syncing Cloud...' : 'Sync Cloud Orders'}</span>
                 </button>
 
+                {orders.some((o) => o.status === 'cancelled') && (
+                  <button
+                    type="button"
+                    onClick={handleClearCancelledOrders}
+                    className="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500/25 text-xs font-bold text-rose-300 hover:text-rose-200 transition flex items-center gap-1.5 shrink-0 shadow-sm"
+                    title="Permanently remove all cancelled orders"
+                  >
+                    <Trash2Icon className="w-3.5 h-3.5" />
+                    <span>Clear Cancelled ({orders.filter((o) => o.status === 'cancelled').length})</span>
+                  </button>
+                )}
+
                 {/* Order Search Box */}
                 <div className="relative w-full md:w-72">
                   <SearchIcon className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -2627,7 +2610,7 @@ export default function AdminPage() {
                                 <span>Cancel</span>
                               </button>
                             ) : (
-                              <div className="flex items-center gap-1.5 flex-wrap">
+                              <div className="flex items-center gap-2 flex-wrap">
                                 <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                                   Cancelled ✕
                                 </span>
@@ -2636,6 +2619,15 @@ export default function AdminPage() {
                                     &ldquo;{order.cancellationReason}&rdquo; ({order.cancelledBy === 'customer' ? 'by Customer' : 'by Admin'})
                                   </span>
                                 )}
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteOrder(order.id, order.orderNumber)}
+                                  className="px-2.5 py-1 text-xs rounded-xl font-bold bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 transition flex items-center gap-1"
+                                  title="Permanently delete this order"
+                                >
+                                  <Trash2Icon className="w-3 h-3" />
+                                  <span>Delete</span>
+                                </button>
                               </div>
                             )}
                           </div>
@@ -2841,36 +2833,6 @@ export default function AdminPage() {
                     </button>
                   )}
                 </div>
-
-                <button
-                  onClick={handleSyncAllCatalogs}
-                  disabled={isSyncingAll}
-                  className="px-3.5 py-2 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
-                  title="Synchronize All 572 Products (208 Atlas Stationery + 364 Mobile Devices)"
-                >
-                  <SparklesIcon className="w-4 h-4 text-slate-950" />
-                  <span>{isSyncingAll ? 'Syncing...' : 'Sync All (572)'}</span>
-                </button>
-
-                <button
-                  onClick={handleSyncAtlasCatalog}
-                  disabled={isSyncingAtlas}
-                  className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
-                  title="Sync 208 Atlas Products from September 2026 Price List"
-                >
-                  <BookOpenIcon className="w-4 h-4" />
-                  <span>{isSyncingAtlas ? 'Syncing...' : 'Atlas 2026 Sync (208)'}</span>
-                </button>
-
-                <button
-                  onClick={handleSyncMobileCatalog}
-                  disabled={isSyncingMobiles}
-                  className="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
-                  title="Sync 364 Phones & Devices from October 2026 Price List"
-                >
-                  <SmartphoneIcon className="w-4 h-4" />
-                  <span>{isSyncingMobiles ? 'Syncing...' : 'Mobiles Sync (364)'}</span>
-                </button>
 
                 <button
                   onClick={() => setActiveTab('ai_add')}

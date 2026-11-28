@@ -6,6 +6,7 @@ import {
   saveProductToFirestore,
   deleteProductFromFirestore,
   saveOrderToFirestore,
+  deleteOrderFromFirestore,
   saveSchoolRequestToFirestore,
   fetchProductsFromFirestore,
   fetchOrdersFromFirestore,
@@ -35,11 +36,23 @@ const KEYS = {
 // Safe client-side check
 const isClient = typeof window !== 'undefined';
 
-// Wipe legacy hardcoded mock storage if present
+// Wipe legacy hardcoded mock storage if present & purge cancelled test orders
 if (isClient) {
   try {
     if (localStorage.getItem('zenexis_products_v1')) {
       localStorage.removeItem('zenexis_products_v1');
+    }
+    // Clean cancelled test orders from browser storage
+    if (!localStorage.getItem('zenexis_test_orders_purged_v2')) {
+      const currentOrdersRaw = localStorage.getItem(KEYS.ORDERS);
+      if (currentOrdersRaw) {
+        const parsed = JSON.parse(currentOrdersRaw);
+        if (Array.isArray(parsed)) {
+          const nonCancelled = parsed.filter((o: any) => o.status !== 'cancelled');
+          localStorage.setItem(KEYS.ORDERS, JSON.stringify(nonCancelled));
+        }
+      }
+      localStorage.setItem('zenexis_test_orders_purged_v2', 'true');
     }
   } catch {
     // ignore
@@ -407,6 +420,10 @@ export const syncOrdersWithFirestore = async (): Promise<Order[]> => {
     const res = await fetchOrdersFromFirestore();
     if (res.success && res.orders) {
       const local = getStoredOrders();
+      if (res.orders.length === 0 && local.every((o) => o.status === 'cancelled')) {
+        saveStoredOrders([]);
+        return [];
+      }
       const orderMap = new Map<string, Order>();
 
       // First populate with local
@@ -564,6 +581,48 @@ export const updateOrderStatus = (
   }
 
   saveStoredOrders(updated);
+};
+
+/**
+ * Permanently delete an order from client storage & Firestore
+ */
+export const deleteOrder = async (orderId: string): Promise<boolean> => {
+  if (!isClient) return false;
+  const current = getStoredOrders();
+  const target = current.find((o) => o.id === orderId || o.orderNumber === orderId);
+  const updated = current.filter((o) => o.id !== orderId && o.orderNumber !== orderId);
+  saveStoredOrders(updated);
+
+  if (target && isFirebaseConnected()) {
+    try {
+      await deleteOrderFromFirestore(target.orderNumber || target.id);
+    } catch (e) {
+      console.warn('Failed to delete order from Firestore:', e);
+    }
+  }
+  return true;
+};
+
+/**
+ * Permanently clear all cancelled orders from client storage & Firestore
+ */
+export const clearCancelledOrders = async (): Promise<number> => {
+  if (!isClient) return 0;
+  const current = getStoredOrders();
+  const cancelled = current.filter((o) => o.status === 'cancelled');
+  const activeOrders = current.filter((o) => o.status !== 'cancelled');
+  saveStoredOrders(activeOrders);
+
+  if (isFirebaseConnected()) {
+    for (const order of cancelled) {
+      try {
+        await deleteOrderFromFirestore(order.orderNumber || order.id);
+      } catch (e) {
+        console.warn('Failed to delete cancelled order from Firestore:', e);
+      }
+    }
+  }
+  return cancelled.length;
 };
 
 // --- SCHOOL SEASON REQUESTS ---

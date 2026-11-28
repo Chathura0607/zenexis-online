@@ -587,6 +587,36 @@ export async function fetchSingleOrderFromFirestore(
 }
 
 /**
+ * Delete an order document from Firestore 'online_orders' collection
+ */
+export async function deleteOrderFromFirestore(
+  orderIdOrNumber: string
+): Promise<{ success: boolean; error?: string }> {
+  const config = getFirebaseConfig();
+  if (!config || !config.projectId || config.projectId === 'projectId' || !config.apiKey) {
+    return { success: false, error: 'Firebase not configured' };
+  }
+
+  const docId = orderIdOrNumber.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+    config.projectId
+  )}/databases/(default)/documents/online_orders/${encodeURIComponent(
+    docId
+  )}?key=${encodeURIComponent(config.apiKey)}`;
+
+  try {
+    const res = await fetch(url, { method: 'DELETE' });
+    if (!res.ok && res.status !== 404) {
+      const errJson = await res.json().catch(() => null);
+      return { success: false, error: errJson?.error?.message || `HTTP ${res.status}` };
+    }
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err?.message || 'Failed to delete order from Firestore' };
+  }
+}
+
+/**
  * Save school list request into 'school_requests'
  */
 export async function saveSchoolRequestToFirestore(
