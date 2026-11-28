@@ -24,6 +24,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { CartDrawer } from '@/components/CartDrawer';
+import { ProductFilterDrawer } from '@/components/ProductFilterDrawer';
 import { NotificationModal } from '@/components/NotificationModal';
 import { OrderSuccessModal } from '@/components/OrderSuccessModal';
 import { AIChatModal } from '@/components/AIChatModal';
@@ -42,6 +43,14 @@ import {
 } from '@/lib/storage';
 import { CATEGORIES, SHOP_CONFIG } from '@/lib/constants';
 import { createWhatsAppUrl } from '@/lib/whatsapp';
+import {
+  FilterState,
+  INITIAL_FILTER_STATE,
+  matchesFilters,
+  countActiveFilters,
+  getAvailableFilterOptions,
+  getPricePresetsForCategory,
+} from '@/lib/filterUtils';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -54,6 +63,10 @@ export default function HomePage() {
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>([]);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
+
+  // Advanced Category & Search Filter State
+  const [filters, setFilters] = useState<FilterState>(INITIAL_FILTER_STATE);
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
   // Modals state
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -175,7 +188,7 @@ export default function HomePage() {
     };
   }, []);
 
-  // Filter products
+  // Filter products using category, search query, wishlist and multi-faceted criteria
   const filteredProducts = products
     .filter((p) => {
       if (isWishlistActive && !wishlistIds.includes(p.id)) {
@@ -183,12 +196,14 @@ export default function HomePage() {
       }
       const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
       const matchesSearch =
+        !searchQuery.trim() ||
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (p.nameSi && p.nameSi.toLowerCase().includes(searchQuery.toLowerCase())) ||
         p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())) ||
         p.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesStock = !inStockOnly || p.inStock;
-      return matchesCategory && matchesSearch && matchesStock;
+      const matchesCustomFilters = matchesFilters(p, filters);
+      return matchesCategory && matchesSearch && matchesStock && matchesCustomFilters;
     })
     .sort((a, b) => {
       if (sortBy === 'price_low') return a.price - b.price;
@@ -196,6 +211,10 @@ export default function HomePage() {
       if (sortBy === 'rating') return b.rating - a.rating;
       return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
     });
+
+  const currentFilterOptions = getAvailableFilterOptions(products, activeCategory);
+  const activeFilterCount = countActiveFilters(filters) + (inStockOnly ? 1 : 0);
+  const categoryPricePresets = getPricePresetsForCategory(activeCategory);
 
   const recentlyViewedProducts = recentlyViewedIds
     .map((id) => products.find((p) => p.id === id))
@@ -505,8 +524,27 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Sort Controls */}
-            <div className="flex items-center gap-2 self-start md:self-auto">
+            {/* Sort & Filter Controls */}
+            <div className="flex items-center gap-2 self-start md:self-auto flex-wrap">
+              <button
+                type="button"
+                onClick={() => setIsFilterDrawerOpen(true)}
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border shadow-sm dark:shadow-none ${
+                  activeFilterCount > 0
+                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-black shadow-md shadow-cyan-500/20'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
+                }`}
+                title="Open Advanced Filters"
+              >
+                <FilterIcon className="w-3.5 h-3.5" />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+
               <label className="text-xs text-slate-700 dark:text-slate-400 flex items-center gap-1.5 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none cursor-pointer">
                 <input
                   type="checkbox"
@@ -556,11 +594,25 @@ export default function HomePage() {
           )}
 
           {/* Categories Horizontal Selector */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-3 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  // Reset specific sub-category filters when changing main category
+                  setFilters((prev) => ({
+                    ...prev,
+                    brand: 'all',
+                    pageCount: 'all',
+                    ruling: 'all',
+                    ram: 'all',
+                    storage: 'all',
+                    quickPrice: 'all',
+                    minPrice: null,
+                    maxPrice: null,
+                  }));
+                }}
                 className={`px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 shadow-sm dark:shadow-none active:scale-95 ${
                   activeCategory === cat.id
                     ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-md shadow-cyan-500/25'
@@ -572,6 +624,385 @@ export default function HomePage() {
               </button>
             ))}
           </div>
+
+          {/* Quick Smart Filters Bar */}
+          <div className="space-y-2 mb-5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+              {/* Filter Drawer Trigger Pill */}
+              <button
+                type="button"
+                onClick={() => setIsFilterDrawerOpen(true)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shrink-0 border ${
+                  activeFilterCount > 0
+                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
+                }`}
+              >
+                <FilterIcon className="w-3.5 h-3.5" />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+
+              <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
+
+              {/* Quick Brand Pills */}
+              <button
+                type="button"
+                onClick={() => setFilters((prev) => ({ ...prev, brand: 'all' }))}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
+                  filters.brand === 'all'
+                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-transparent shadow-sm'
+                    : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                }`}
+              >
+                All Brands
+              </button>
+
+              {currentFilterOptions.brands.slice(0, 10).map(({ brand, count }) => {
+                const isSelected = filters.brand.toLowerCase() === brand.toLowerCase();
+                return (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        brand: isSelected ? 'all' : brand,
+                      }))
+                    }
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border flex items-center gap-1 ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 border-cyan-400 shadow-sm'
+                        : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
+                    }`}
+                  >
+                    <span>{brand}</span>
+                    <span className="text-[10px] opacity-70">({count})</span>
+                  </button>
+                );
+              })}
+
+              {/* Quick Price Range Presets */}
+              <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
+              {categoryPricePresets.slice(0, 3).map((p) => {
+                const isSelected = filters.quickPrice === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        quickPrice: isSelected ? 'all' : p.id,
+                        minPrice: isSelected ? null : p.min,
+                        maxPrice: isSelected ? null : p.max,
+                      }))
+                    }
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
+                      isSelected
+                        ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                        : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Contextual Sub-row: Book Pages & Rulings for Stationery */}
+            {(activeCategory === 'stationery' || activeCategory === 'school_bundles' || (activeCategory === 'all' && currentFilterOptions.pages.length > 0)) && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-xs">
+                {currentFilterOptions.pages.length > 0 && (
+                  <>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0 flex items-center gap-1">
+                      <span>📄 Pages:</span>
+                    </span>
+                    {currentFilterOptions.pages.slice(0, 7).map(({ pages, count }) => {
+                      const isSelected = filters.pageCount === pages;
+                      return (
+                        <button
+                          key={pages}
+                          type="button"
+                          onClick={() =>
+                            setFilters((prev) => ({
+                              ...prev,
+                              pageCount: isSelected ? 'all' : pages,
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
+                            isSelected
+                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                          }`}
+                        >
+                          {pages}
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                {currentFilterOptions.rulings.length > 0 && (
+                  <>
+                    <div className="w-px h-4 bg-slate-200 dark:bg-slate-800 shrink-0 mx-1" />
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                      📏 Ruling:
+                    </span>
+                    {currentFilterOptions.rulings.slice(0, 5).map(({ ruling }) => {
+                      const isSelected = filters.ruling === ruling;
+                      return (
+                        <button
+                          key={ruling}
+                          type="button"
+                          onClick={() =>
+                            setFilters((prev) => ({
+                              ...prev,
+                              ruling: isSelected ? 'all' : ruling,
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
+                            isSelected
+                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                          }`}
+                        >
+                          {ruling}
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* Contextual Sub-row: RAM, Storage & Installment for Mobiles */}
+            {(activeCategory === 'mobile' || (activeCategory === 'all' && currentFilterOptions.rams.length > 0)) && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-xs">
+                {currentFilterOptions.rams.length > 0 && (
+                  <>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                      ⚡ RAM:
+                    </span>
+                    {['4GB', '6GB', '8GB', '12GB'].map((ramVal) => {
+                      const isSelected = filters.ram === ramVal;
+                      return (
+                        <button
+                          key={ramVal}
+                          type="button"
+                          onClick={() =>
+                            setFilters((prev) => ({
+                              ...prev,
+                              ram: isSelected ? 'all' : ramVal,
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
+                            isSelected
+                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                          }`}
+                        >
+                          {ramVal}
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                {currentFilterOptions.storages.length > 0 && (
+                  <>
+                    <div className="w-px h-4 bg-slate-200 dark:bg-slate-800 shrink-0 mx-1" />
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                      💾 Storage:
+                    </span>
+                    {['64GB', '128GB', '256GB'].map((storageVal) => {
+                      const isSelected = filters.storage === storageVal;
+                      return (
+                        <button
+                          key={storageVal}
+                          type="button"
+                          onClick={() =>
+                            setFilters((prev) => ({
+                              ...prev,
+                              storage: isSelected ? 'all' : storageVal,
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
+                            isSelected
+                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                          }`}
+                        >
+                          {storageVal}
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      snapPayOnly: !prev.snapPayOnly,
+                    }))
+                  }
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ml-1 ${
+                    filters.snapPayOnly
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                      : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                  }`}
+                >
+                  💳 SnapPay Easy Pay
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Active Applied Filters Strip */}
+          {activeFilterCount > 0 && (
+            <div className="flex flex-wrap items-center gap-2 mb-4 p-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-xs animate-in fade-in">
+              <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300">
+                Active Filters:
+              </span>
+
+              {filters.brand !== 'all' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>Brand: {filters.brand}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, brand: 'all' }))}
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove Brand filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.pageCount !== 'all' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>Pages: {filters.pageCount}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, pageCount: 'all' }))}
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove Page filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.ruling !== 'all' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>Ruling: {filters.ruling}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, ruling: 'all' }))}
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove Ruling filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.ram !== 'all' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>RAM: {filters.ram}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, ram: 'all' }))}
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove RAM filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.storage !== 'all' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>Storage: {filters.storage}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, storage: 'all' }))}
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove Storage filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {(filters.minPrice !== null || filters.maxPrice !== null) && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
+                  <span>
+                    Price: Rs. {filters.minPrice?.toLocaleString() ?? 0} -{' '}
+                    {filters.maxPrice ? `Rs. ${filters.maxPrice.toLocaleString()}` : 'Any'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFilters((p) => ({
+                        ...p,
+                        minPrice: null,
+                        maxPrice: null,
+                        quickPrice: 'all',
+                      }))
+                    }
+                    className="hover:text-red-500 ml-0.5"
+                    title="Remove Price filter"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.discountOnly && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 text-red-700 dark:text-red-300 font-bold border border-red-500/30">
+                  <span>Discounts Only</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, discountOnly: false }))}
+                    className="hover:text-red-500 ml-0.5"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              {filters.snapPayOnly && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30">
+                  <span>SnapPay Installments</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters((p) => ({ ...p, snapPayOnly: false }))}
+                    className="hover:text-red-500 ml-0.5"
+                  >
+                    ✕
+                  </button>
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setFilters(INITIAL_FILTER_STATE);
+                  setInStockOnly(false);
+                }}
+                className="text-[11px] font-bold text-rose-500 hover:text-rose-600 hover:underline ml-auto"
+              >
+                Clear All Filters ✕
+              </button>
+            </div>
+          )}
 
           {/* Product Grid */}
           {isSyncing ? (
@@ -663,10 +1094,11 @@ export default function HomePage() {
                       setSearchQuery('');
                       setActiveCategory('all');
                       setInStockOnly(false);
+                      setFilters(INITIAL_FILTER_STATE);
                     }}
                     className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-semibold rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 transition"
                   >
-                    Reset Filters
+                    Reset All Filters
                   </button>
                 </>
               )}
@@ -863,6 +1295,17 @@ export default function HomePage() {
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         onOrderSuccess={(order) => setCompletedOrder(order)}
+      />
+
+      {/* Product Filter Drawer (Multi-faceted filter by Price, Brands, Book Pages, Rulings, RAM/Storage) */}
+      <ProductFilterDrawer
+        isOpen={isFilterDrawerOpen}
+        onClose={() => setIsFilterDrawerOpen(false)}
+        filters={filters}
+        setFilters={setFilters}
+        products={products}
+        activeCategory={activeCategory}
+        matchedCount={filteredProducts.length}
       />
 
       {/* Notification Center Modal */}
