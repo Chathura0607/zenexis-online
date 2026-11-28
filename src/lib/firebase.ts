@@ -241,38 +241,78 @@ export async function fetchProductsFromFirestore(
   }
 
   const collection = customCollection || config.collectionName || 'products';
-  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+  const baseUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     config.projectId
   )}/databases/(default)/documents/${encodeURIComponent(collection)}?key=${encodeURIComponent(
     config.apiKey
   )}&pageSize=300`;
 
+  const allProducts: Product[] = [];
+  let pageToken: string | null = null;
+  let pageCount = 0;
+
   try {
-    const res = await fetch(url);
-    if (!res.ok) {
-      const errJson = await res.json().catch(() => null);
-      const msg = errJson?.error?.message || `HTTP ${res.status}: Failed to reach Firestore`;
-      return { success: false, products: [], error: msg };
+    while (pageCount < 20) {
+      pageCount++;
+      const requestUrl: string = pageToken ? `${baseUrl}&pageToken=${encodeURIComponent(pageToken)}` : baseUrl;
+      const response: Response = await fetch(requestUrl);
+      if (!response.ok) {
+        const errJson = await response.json().catch(() => null);
+        const msg = errJson?.error?.message || `HTTP ${response.status}: Failed to reach Firestore`;
+        return { success: false, products: allProducts, error: msg };
+      }
+
+      const responseData: any = await response.json();
+      if (responseData.documents && Array.isArray(responseData.documents)) {
+        for (const doc of responseData.documents) {
+          const { id, data: docData } = parseFirestoreDoc(doc);
+          allProducts.push(normalizeProductFromFirestore(id, docData));
+        }
+      }
+
+      if (!responseData.nextPageToken) {
+        break;
+      }
+      pageToken = responseData.nextPageToken;
     }
 
-    const data = await res.json();
-    if (!data.documents || !Array.isArray(data.documents)) {
-      return { success: true, products: [] };
-    }
-
-    const products: Product[] = data.documents.map((doc: any) => {
-      const { id, data: docData } = parseFirestoreDoc(doc);
-      return normalizeProductFromFirestore(id, docData);
-    });
-
-    return { success: true, products };
+    return { success: true, products: allProducts };
   } catch (err: any) {
     return {
       success: false,
-      products: [],
+      products: allProducts,
       error: err?.message || 'Network error while connecting to Firestore',
     };
   }
+}
+
+/**
+ * High-performance concurrent batch saver for Firestore (chunks of 15)
+ */
+export async function batchSaveProductsToFirestore(
+  products: Product[],
+  customCollection?: string,
+  onProgress?: (done: number, total: number) => void
+): Promise<{ success: boolean; saved: number; failed: number }> {
+  let saved = 0;
+  let failed = 0;
+  const chunkSize = 15;
+
+  for (let i = 0; i < products.length; i += chunkSize) {
+    const chunk = products.slice(i, i + chunkSize);
+    const results = await Promise.all(
+      chunk.map((p) => saveProductToFirestore(p, customCollection))
+    );
+    results.forEach((r) => {
+      if (r.success) saved++;
+      else failed++;
+    });
+    if (onProgress) {
+      onProgress(saved + failed, products.length);
+    }
+  }
+
+  return { success: true, saved, failed };
 }
 
 /**

@@ -37,6 +37,7 @@ import {
   deleteProduct,
   syncAtlasCatalog,
   syncMobileCatalog,
+  syncAllCatalogs,
   getStoredOrders,
   updateOrderStatus,
   getStoredSchoolRequests,
@@ -106,6 +107,7 @@ export default function AdminPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isSyncingAtlas, setIsSyncingAtlas] = useState(false);
   const [isSyncingMobiles, setIsSyncingMobiles] = useState(false);
+  const [isSyncingAll, setIsSyncingAll] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [schoolRequests, setSchoolRequests] = useState<SchoolListRequest[]>([]);
   const [studyResources, setStudyResources] = useState<StudyResource[]>([]);
@@ -251,6 +253,20 @@ export default function AdminPage() {
       alert('Failed to sync Mobile catalog.');
     } finally {
       setIsSyncingMobiles(false);
+    }
+  };
+
+  const handleSyncAllCatalogs = async () => {
+    setIsSyncingAll(true);
+    try {
+      const res = await syncAllCatalogs();
+      loadData();
+      alert(`✅ Complete Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products (208 Atlas Stationery + 364 Mobile Devices) into your store database and synced to Cloud.`);
+    } catch (err) {
+      console.error(err);
+      alert('Failed to sync all catalogs.');
+    } finally {
+      setIsSyncingAll(false);
     }
   };
 
@@ -2825,6 +2841,16 @@ export default function AdminPage() {
                     </button>
                   )}
                 </div>
+
+                <button
+                  onClick={handleSyncAllCatalogs}
+                  disabled={isSyncingAll}
+                  className="px-3.5 py-2 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
+                  title="Synchronize All 572 Products (208 Atlas Stationery + 364 Mobile Devices)"
+                >
+                  <SparklesIcon className="w-4 h-4 text-slate-950" />
+                  <span>{isSyncingAll ? 'Syncing...' : 'Sync All (572)'}</span>
+                </button>
 
                 <button
                   onClick={handleSyncAtlasCatalog}

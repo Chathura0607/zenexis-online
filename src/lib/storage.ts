@@ -14,6 +14,7 @@ import {
   fetchStudyResourcesFromFirestore,
   deleteStudyResourceFromFirestore,
   isFirebaseConnected,
+  batchSaveProductsToFirestore,
 } from './firebase';
 import { compressImageToDataUrl } from './imageUtils';
 
@@ -83,10 +84,11 @@ export const getStoredProducts = (): Product[] => {
         return refreshed;
       }
 
-      // Auto-merge Mobile Catalog products (Samsung & Other Brands) if not yet seeded
-      const hasMobiles = parsed.some((p: Product) => p.id.startsWith('mob-') || p.category === 'mobile');
-      if (!hasMobiles && MOBILE_CATALOG_PRODUCTS.length > 0) {
-        const merged = [...parsed, ...MOBILE_CATALOG_PRODUCTS];
+      // Ensure all base products from INITIAL_PRODUCTS (both 208 Atlas & 364 Mobiles = 572) exist in client storage
+      const existingIds = new Set(parsed.map((p: Product) => p.id));
+      const missingBase = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id));
+      if (missingBase.length > 0) {
+        const merged = [...parsed, ...missingBase];
         localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(merged));
         return merged;
       }
@@ -132,9 +134,7 @@ export const syncAtlasCatalog = async (): Promise<{ count: number; added: number
 
   if (isFirebaseConnected()) {
     try {
-      for (const p of ATLAS_CATALOG_PRODUCTS) {
-        await saveProductToFirestore(p);
-      }
+      await batchSaveProductsToFirestore(ATLAS_CATALOG_PRODUCTS);
     } catch (e) {
       console.warn('Firebase batch sync warning:', e);
     }
@@ -172,9 +172,7 @@ export const syncMobileCatalog = async (): Promise<{ count: number; added: numbe
 
   if (isFirebaseConnected()) {
     try {
-      for (const p of MOBILE_CATALOG_PRODUCTS) {
-        await saveProductToFirestore(p);
-      }
+      await batchSaveProductsToFirestore(MOBILE_CATALOG_PRODUCTS);
     } catch (e) {
       console.warn('Firebase batch sync warning for mobiles:', e);
     }
@@ -202,16 +200,39 @@ export const syncProductsWithFirestore = async (): Promise<Product[]> => {
   try {
     const res = await fetchProductsFromFirestore();
     if (res.success && res.products && res.products.length > 0) {
-      // Cloud is primary source of truth across all devices and domains
-      saveStoredProducts(res.products);
-      return res.products;
+      // Merge Cloud products with local & INITIAL_PRODUCTS so no items are ever lost!
+      const current = getStoredProducts();
+      const productMap = new Map<string, Product>();
+
+      // 1. Base catalog products (all 572 items)
+      INITIAL_PRODUCTS.forEach((p) => productMap.set(p.id, p));
+
+      // 2. Current local modifications
+      current.forEach((p) => productMap.set(p.id, p));
+
+      // 3. Firestore Cloud truth (status, prices, live stock, newly added)
+      res.products.forEach((p) => {
+        const existing = productMap.get(p.id);
+        if (existing) {
+          productMap.set(p.id, {
+            ...existing,
+            ...p,
+            image: p.image && p.image.trim().length > 5 ? p.image : existing.image,
+            specs: { ...existing.specs, ...p.specs },
+          });
+        } else {
+          productMap.set(p.id, p);
+        }
+      });
+
+      const merged = Array.from(productMap.values());
+      saveStoredProducts(merged);
+      return merged;
     } else if (res.success && (!res.products || res.products.length === 0)) {
-      // If Firestore collection has 0 items, check if current client has locally added products to upload
+      // If Firestore collection has 0 items, upload all 572 products
       const local = getStoredProducts();
       if (local.length > 0) {
-        for (const p of local) {
-          await saveProductToFirestore(p);
-        }
+        await batchSaveProductsToFirestore(local);
         return local;
       }
     }
