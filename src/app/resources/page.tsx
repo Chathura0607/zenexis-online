@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { CartDrawer } from '@/components/CartDrawer';
+import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { NotificationModal } from '@/components/NotificationModal';
 import { OrderSuccessModal } from '@/components/OrderSuccessModal';
 import { AIChatModal } from '@/components/AIChatModal';
@@ -25,8 +26,9 @@ import {
   incrementResourceDownload,
   syncResourcesWithFirestore,
   getStoredProducts,
+  addToCart,
 } from '@/lib/storage';
-import { SHOP_CONFIG, STUDY_COLLECTIONS } from '@/lib/constants';
+import { SHOP_CONFIG, STUDY_COLLECTIONS, getProductDisplayImage } from '@/lib/constants';
 import { createWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function ResourcesPage() {
@@ -42,6 +44,42 @@ export default function ResourcesPage() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isNotifsOpen, setIsNotifsOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Rotating stationery showcase state
+  const [rotationPage, setRotationPage] = useState(0);
+  const [isRotationPaused, setIsRotationPaused] = useState(false);
+
+  // Filter genuine stationery items with photos for live cross-sell
+  const rotatingStationery = React.useMemo(() => {
+    const list = catalogProducts.filter(
+      (p) => p.category === 'stationery' && p.image && p.image.length > 10
+    );
+    return list.length > 0 ? list : catalogProducts.slice(0, 32);
+  }, [catalogProducts]);
+
+  // Auto-rotate every 4.5 seconds (pauses on mouse hover)
+  useEffect(() => {
+    if (rotatingStationery.length <= 4 || isRotationPaused) return;
+    const interval = setInterval(() => {
+      setRotationPage((prev) => {
+        const total = Math.ceil(rotatingStationery.length / 4);
+        return (prev + 1) % total;
+      });
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [rotatingStationery.length, isRotationPaused]);
+
+  // Current batch of 4 real items
+  const currentRotatingBatch = React.useMemo(() => {
+    if (rotatingStationery.length === 0) return [];
+    const start = (rotationPage * 4) % rotatingStationery.length;
+    const batch = rotatingStationery.slice(start, start + 4);
+    if (batch.length < 4) {
+      batch.push(...rotatingStationery.slice(0, 4 - batch.length));
+    }
+    return batch;
+  }, [rotatingStationery, rotationPage]);
 
   const loadData = () => {
     setResources(getStoredResources());
@@ -652,30 +690,115 @@ export default function ResourcesPage() {
                   </div>
                 </div>
 
-                {/* Popular Stationery Quick Grid */}
-                <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">
-                  {[
-                    { name: 'A4 Printing Paper (80 GSM 500 Sheets)', price: 'Rs. 2,150', note: 'Perfect for printing papers' },
-                    { name: 'Atlas Mathematical Instrument Box', price: 'Rs. 750', note: 'Official school grade' },
-                    { name: 'Faber-Castell Color Pencils 24s', price: 'Rs. 950', note: 'For kids coloring' },
-                    { name: 'Ballpoint Pens Pack (10s Blue/Black)', price: 'Rs. 450', note: 'Smooth exam ink' },
-                  ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-1"
-                    >
-                      <span className="text-lg">✏️</span>
-                      <h5 className="text-xs font-bold text-white truncate">{item.name}</h5>
-                      <p className="text-[10px] text-slate-400">{item.note}</p>
-                      <p className="text-xs font-black text-cyan-400 font-mono">{item.price}</p>
-                      <Link
-                        href="/"
-                        className="inline-block mt-1 text-[10px] font-bold text-purple-400 hover:text-purple-300 hover:underline"
-                      >
-                        View in Store →
-                      </Link>
+                {/* Real Rotating Stationery & Study Items Quick Grid */}
+                <div
+                  className="lg:col-span-5 space-y-2.5"
+                  onMouseEnter={() => setIsRotationPaused(true)}
+                  onMouseLeave={() => setIsRotationPaused(false)}
+                >
+                  <div className="flex items-center justify-between px-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-[11px] font-bold text-slate-300">
+                        Live Showroom Stock ({rotatingStationery.length} items)
+                      </span>
                     </div>
-                  ))}
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRotationPage((p) =>
+                            p > 0 ? p - 1 : Math.max(0, Math.ceil(rotatingStationery.length / 4) - 1)
+                          )
+                        }
+                        className="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center justify-center text-[10px]"
+                        title="Previous 4 items"
+                      >
+                        ◀
+                      </button>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        {rotationPage + 1}/{Math.max(1, Math.ceil(rotatingStationery.length / 4))}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRotationPage((p) =>
+                            (p + 1) % Math.max(1, Math.ceil(rotatingStationery.length / 4))
+                          )
+                        }
+                        className="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center justify-center text-[10px]"
+                        title="Next 4 items"
+                      >
+                        ▶
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {currentRotatingBatch.map((item) => {
+                      const discount =
+                        item.originalPrice && item.originalPrice > item.price
+                          ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)
+                          : 0;
+                      const displayImg = getProductDisplayImage(item);
+
+                      return (
+                        <div
+                          key={item.id}
+                          onClick={() => setSelectedProduct(item)}
+                          className="group relative p-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 text-center space-y-1.5 transition-all duration-300 shadow-md cursor-pointer flex flex-col justify-between"
+                        >
+                          {discount > 0 && (
+                            <span className="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-500 text-white shadow">
+                              -{discount}%
+                            </span>
+                          )}
+
+                          <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-xl bg-slate-950 p-1 border border-slate-800/80 flex items-center justify-center overflow-hidden">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={displayImg}
+                              alt={item.name}
+                              className="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+                              loading="lazy"
+                            />
+                          </div>
+
+                          <div className="space-y-0.5">
+                            <h5
+                              className="text-[11px] font-bold text-white line-clamp-1 group-hover:text-cyan-300 transition"
+                              title={item.name}
+                            >
+                              {item.name}
+                            </h5>
+                            <div className="flex items-baseline justify-center gap-1.5 font-mono">
+                              <span className="text-xs font-black text-cyan-400">
+                                Rs. {item.price.toLocaleString()}
+                              </span>
+                              {item.originalPrice && item.originalPrice > item.price && (
+                                <span className="text-[10px] text-slate-500 line-through">
+                                  Rs. {item.originalPrice.toLocaleString()}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(item, 1);
+                              setIsCartOpen(true);
+                            }}
+                            className="w-full py-1 bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 text-[10px] font-black rounded-lg transition active:scale-95 flex items-center justify-center gap-1"
+                          >
+                            <span>+ Cart</span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -700,6 +823,12 @@ export default function ResourcesPage() {
       <OrderSuccessModal
         order={completedOrder}
         onClose={() => setCompletedOrder(null)}
+      />
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onOpenCart={() => setIsCartOpen(true)}
       />
     </div>
   );
