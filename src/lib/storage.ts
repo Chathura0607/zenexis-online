@@ -1,4 +1,4 @@
-import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource } from '@/types';
+import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource, ProductCategory } from '@/types';
 import { INITIAL_PRODUCTS, INITIAL_NOTIFICATIONS, SHOP_CONFIG } from './constants';
 import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
 import { MOBILE_CATALOG_PRODUCTS } from './mobileCatalog';
@@ -95,6 +95,27 @@ export const getStoredProducts = (): Product[] => {
         });
         localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(refreshed));
         return refreshed;
+      }
+
+      // Auto-migrate any Atlas school bags mistakenly categorized as 'school_bundles' to 'stationery'
+      const hasBagsInBundles = parsed.some(
+        (p: Product) => p.category === 'school_bundles' && (p.id.startsWith('atlas-') || p.name.toLowerCase().includes('bag'))
+      );
+      if (hasBagsInBundles) {
+        const fixed = parsed.map((p: Product) => {
+          if (p.category === 'school_bundles' && (p.id.startsWith('atlas-') || p.name.toLowerCase().includes('bag'))) {
+            return {
+              ...p,
+              category: 'stationery' as ProductCategory,
+              description: p.description.includes('white paper')
+                ? `Official genuine Atlas Active Fit ergonomic school backpack. Durable water-resistant fabric, cushioned shoulder straps and spacious compartments for books and stationery. Special direct dealer price: Rs. ${p.price} (Market MRP: Rs. ${p.originalPrice || p.price}). Islandwide Cash on Delivery available from Zenexis Ambalangoda.`
+                : p.description,
+            };
+          }
+          return p;
+        });
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(fixed));
+        return fixed;
       }
 
       // Ensure all base products from INITIAL_PRODUCTS (both 208 Atlas & 364 Mobiles = 572) exist in client storage
@@ -227,9 +248,15 @@ export const syncProductsWithFirestore = async (): Promise<Product[]> => {
       res.products.forEach((p) => {
         const existing = productMap.get(p.id);
         if (existing) {
+          const isBagInBundle =
+            (p.id.startsWith('atlas-') || p.name.toLowerCase().includes('bag')) &&
+            (p.category === 'school_bundles' || existing.category === 'school_bundles');
+          const correctedCategory = isBagInBundle ? 'stationery' : (p.category || existing.category);
+
           productMap.set(p.id, {
             ...existing,
             ...p,
+            category: correctedCategory,
             image: p.image && p.image.trim().length > 5 ? p.image : existing.image,
             specs: { ...existing.specs, ...p.specs },
           });

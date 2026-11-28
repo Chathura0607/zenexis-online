@@ -624,22 +624,52 @@ export default function HomePage() {
               </div>
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-3">
-              <ShoppingBagIcon className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-600 opacity-60" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">No products matched your search.</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                Try searching for something else or ask our team on WhatsApp if we have it in Ambalangoda!
-              </p>
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setActiveCategory('all');
-                  setInStockOnly(false);
-                }}
-                className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-semibold rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 transition"
-              >
-                Reset Filters
-              </button>
+            <div className="text-center py-16 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-4 px-4 max-w-xl mx-auto">
+              {activeCategory === 'school_bundles' ? (
+                <>
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-3xl">
+                    📚
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    Looking for Complete School Booklists?
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    We prepare complete school booklist packs for Grade 1 through A/L with an exclusive 10% School Season discount! You can upload your handwritten booklist or select your grade package.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <Link
+                      href="/school-season"
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-2"
+                    >
+                      <span>🎒 Upload School Booklist</span>
+                    </Link>
+                    <button
+                      onClick={() => setActiveCategory('stationery')}
+                      className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition"
+                    >
+                      Browse School & Stationery
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <ShoppingBagIcon className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-600 opacity-60" />
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">No products matched your search.</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                    Try searching for something else or ask our team on WhatsApp if we have it in Ambalangoda!
+                  </p>
+                  <button
+                    onClick={() => {
+                      setSearchQuery('');
+                      setActiveCategory('all');
+                      setInStockOnly(false);
+                    }}
+                    className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-semibold rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 transition"
+                  >
+                    Reset Filters
+                  </button>
+                </>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2.5 sm:gap-5">
