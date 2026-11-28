@@ -154,12 +154,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           {/* Main Top Row: Image & Key Purchasing Options */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             {/* Image Container */}
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+            <div className="relative aspect-square rounded-2xl overflow-hidden bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center p-4 sm:p-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={getProductDisplayImage(product)}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain object-center"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = getCategoryFallbackImage(product.category);
                 }}

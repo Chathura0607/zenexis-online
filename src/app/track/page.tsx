@@ -495,7 +495,7 @@ function TrackOrderContent() {
                       <img
                         src={getProductDisplayImage(item.product)}
                         alt={item.product.name}
-                        className="w-10 h-10 rounded-lg object-cover bg-slate-100 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60"
+                        className="w-10 h-10 rounded-lg object-contain p-0.5 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = getCategoryFallbackImage(item.product.category);
                         }}

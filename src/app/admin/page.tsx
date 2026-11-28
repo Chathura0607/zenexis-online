@@ -2940,7 +2940,7 @@ export default function AdminPage() {
                             <img
                               src={getProductDisplayImage(p)}
                               alt={p.name}
-                              className="w-20 h-20 rounded-xl object-cover bg-slate-950 border border-slate-800 group-hover/thumb:border-purple-500/60 transition"
+                              className="w-20 h-20 rounded-xl object-contain p-1.5 bg-slate-950 border border-slate-800 group-hover/thumb:border-purple-500/60 transition"
                               onError={(e) => {
                                 (e.target as HTMLImageElement).src = getCategoryFallbackImage(p.category);
                               }}
@@ -4276,7 +4276,7 @@ export default function AdminPage() {
               <img
                 src={getProductDisplayImage(productToRestock)}
                 alt={productToRestock.name}
-                className="w-14 h-14 rounded-xl object-cover bg-slate-900 shrink-0 border border-slate-800"
+                className="w-14 h-14 rounded-xl object-contain p-1 bg-slate-900 shrink-0 border border-slate-800"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = getCategoryFallbackImage(productToRestock.category);
                 }}
@@ -4508,7 +4508,7 @@ export default function AdminPage() {
                     <img
                       src={editImage || getCategoryFallbackImage(editCategory)}
                       alt={editName || 'Product'}
-                      className="w-24 h-24 rounded-2xl object-cover bg-slate-900 border-2 border-purple-500/30 shadow-md"
+                      className="w-24 h-24 rounded-2xl object-contain p-1.5 bg-slate-900 border-2 border-purple-500/30 shadow-md"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = getCategoryFallbackImage(editCategory);
                       }}

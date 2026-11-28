@@ -108,12 +108,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
       </button>
 
       {/* Image Container */}
-      <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800/60 mb-2 sm:mb-4 flex items-center justify-center">
+      <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-white dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800/60 mb-2 sm:mb-4 flex items-center justify-center p-2.5 sm:p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={getProductDisplayImage(product)}
           alt={product.name}
-          className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500"
+          className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           onError={(e) => {
             (e.target as HTMLImageElement).src = getCategoryFallbackImage(product.category);
