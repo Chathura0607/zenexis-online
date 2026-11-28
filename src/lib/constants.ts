@@ -1,5 +1,6 @@
 import { Product, StudyCollection } from '@/types';
 import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
+import { MOBILE_CATALOG_PRODUCTS } from './mobileCatalog';
 
 export const SHOP_CONFIG = {
   name: 'Zenexis',
@@ -26,11 +27,14 @@ export const CATEGORIES = [
 ];
 
 /**
- * 208 Authentic Atlas Axillia Sri Lanka Products
- * Imported directly from official Price List (September 2026).
- * All items include official product codes, MRP pricing, enriched names, Sinhala titles, and visuals.
+ * Combined Complete Catalog:
+ * - 208 Authentic Atlas Axillia Sri Lanka Products (Books, Pens, Stationery)
+ * - 364 Authentic Smartphones & Devices (Samsung, Xiaomi, Honor, OPPO, vivo, Realme, etc.)
  */
-export const INITIAL_PRODUCTS: Product[] = ATLAS_CATALOG_PRODUCTS;
+export const INITIAL_PRODUCTS: Product[] = [
+  ...ATLAS_CATALOG_PRODUCTS,
+  ...MOBILE_CATALOG_PRODUCTS,
+];
 
 /**
  * High-definition fallback banners for POS products that don't have images uploaded.

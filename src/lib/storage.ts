@@ -1,6 +1,7 @@
 import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource } from '@/types';
 import { INITIAL_PRODUCTS, INITIAL_NOTIFICATIONS, SHOP_CONFIG } from './constants';
 import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
+import { MOBILE_CATALOG_PRODUCTS } from './mobileCatalog';
 import {
   saveProductToFirestore,
   deleteProductFromFirestore,
@@ -81,6 +82,14 @@ export const getStoredProducts = (): Product[] => {
         localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(refreshed));
         return refreshed;
       }
+
+      // Auto-merge Mobile Catalog products (Samsung & Other Brands) if not yet seeded
+      const hasMobiles = parsed.some((p: Product) => p.id.startsWith('mob-') || p.category === 'mobile');
+      if (!hasMobiles && MOBILE_CATALOG_PRODUCTS.length > 0) {
+        const merged = [...parsed, ...MOBILE_CATALOG_PRODUCTS];
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(merged));
+        return merged;
+      }
     }
     return parsed;
   } catch {
@@ -132,6 +141,55 @@ export const syncAtlasCatalog = async (): Promise<{ count: number; added: number
   }
 
   return { count: merged.length, added };
+};
+
+/**
+ * 1-Click Sync: Merges the 364 Mobile phones & devices into client storage & Firestore database
+ */
+export const syncMobileCatalog = async (): Promise<{ count: number; added: number }> => {
+  const current = getStoredProducts();
+  const currentMap = new Map<string, Product>();
+  current.forEach((p) => currentMap.set(p.id, p));
+
+  let added = 0;
+  MOBILE_CATALOG_PRODUCTS.forEach((p) => {
+    if (!currentMap.has(p.id)) {
+      currentMap.set(p.id, p);
+      added++;
+    } else {
+      const existing = currentMap.get(p.id)!;
+      currentMap.set(p.id, {
+        ...existing,
+        price: p.price,
+        originalPrice: p.originalPrice,
+        image: existing.image || p.image,
+      });
+    }
+  });
+
+  const merged = Array.from(currentMap.values());
+  saveStoredProducts(merged);
+
+  if (isFirebaseConnected()) {
+    try {
+      for (const p of MOBILE_CATALOG_PRODUCTS) {
+        await saveProductToFirestore(p);
+      }
+    } catch (e) {
+      console.warn('Firebase batch sync warning for mobiles:', e);
+    }
+  }
+
+  return { count: merged.length, added };
+};
+
+/**
+ * Sync both Atlas Stationery (208) and Mobile Devices (364)
+ */
+export const syncAllCatalogs = async (): Promise<{ count: number; added: number }> => {
+  const r1 = await syncAtlasCatalog();
+  const r2 = await syncMobileCatalog();
+  return { count: r2.count, added: r1.added + r2.added };
 };
 
 /**

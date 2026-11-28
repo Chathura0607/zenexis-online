@@ -26,6 +26,7 @@ import {
   BarChartIcon,
   BookOpenIcon,
   EditIcon,
+  SmartphoneIcon,
 } from '@/components/icons';
 import { Product, Order, SchoolListRequest, ProductCategory, OrderStatus, StudyResource, StudyResourceCategory } from '@/types';
 import {
@@ -35,6 +36,7 @@ import {
   updateProduct,
   deleteProduct,
   syncAtlasCatalog,
+  syncMobileCatalog,
   getStoredOrders,
   updateOrderStatus,
   getStoredSchoolRequests,
@@ -103,6 +105,7 @@ export default function AdminPage() {
   // Data
   const [products, setProducts] = useState<Product[]>([]);
   const [isSyncingAtlas, setIsSyncingAtlas] = useState(false);
+  const [isSyncingMobiles, setIsSyncingMobiles] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [schoolRequests, setSchoolRequests] = useState<SchoolListRequest[]>([]);
   const [studyResources, setStudyResources] = useState<StudyResource[]>([]);
@@ -234,6 +237,20 @@ export default function AdminPage() {
       alert('Failed to sync Atlas catalog.');
     } finally {
       setIsSyncingAtlas(false);
+    }
+  };
+
+  const handleSyncMobileCatalog = async () => {
+    setIsSyncingMobiles(true);
+    try {
+      const res = await syncMobileCatalog();
+      loadData();
+      alert(`✅ Mobile Catalog Synchronized!\n\nSuccessfully loaded ${res.count} products (including ${res.added} new phone models) into your store database.`);
+    } catch (err) {
+      console.error(err);
+      alert('Failed to sync Mobile catalog.');
+    } finally {
+      setIsSyncingMobiles(false);
     }
   };
 
@@ -2817,6 +2834,16 @@ export default function AdminPage() {
                 >
                   <BookOpenIcon className="w-4 h-4" />
                   <span>{isSyncingAtlas ? 'Syncing...' : 'Atlas 2026 Sync (208)'}</span>
+                </button>
+
+                <button
+                  onClick={handleSyncMobileCatalog}
+                  disabled={isSyncingMobiles}
+                  className="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center gap-1.5 shrink-0 transform active:scale-95 disabled:opacity-50"
+                  title="Sync 364 Phones & Devices from October 2026 Price List"
+                >
+                  <SmartphoneIcon className="w-4 h-4" />
+                  <span>{isSyncingMobiles ? 'Syncing...' : 'Mobiles Sync (364)'}</span>
                 </button>
 
                 <button
