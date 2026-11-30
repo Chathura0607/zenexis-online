@@ -18,10 +18,14 @@ import {
   FilterIcon,
   CheckIcon,
   HeartIcon,
+  GridIcon,
+  ListIcon,
 } from '@/components/icons';
 import { Navbar } from '@/components/Navbar';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ProductCard } from '@/components/ProductCard';
+import { ProductListItem } from '@/components/ProductListItem';
+import { DesktopFilterSidebar } from '@/components/DesktopFilterSidebar';
 import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { CartDrawer } from '@/components/CartDrawer';
 import { ProductFilterDrawer } from '@/components/ProductFilterDrawer';
@@ -67,6 +71,10 @@ export default function HomePage() {
   // Advanced Category & Search Filter State
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTER_STATE);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+
+  // Catalog View Mode & Display Limit (Grid vs List like Atlas MyShop)
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [itemsPerPage, setItemsPerPage] = useState<number>(24);
 
   // Modals state
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -130,6 +138,10 @@ export default function HomePage() {
     try {
       if (sessionStorage.getItem('zenexis_hero_dismissed') === 'true') {
         setIsHeroVisible(false);
+      }
+      const savedView = localStorage.getItem('zenexis_catalog_view_mode');
+      if (savedView === 'grid' || savedView === 'list') {
+        setViewMode(savedView);
       }
     } catch {}
 
@@ -215,6 +227,18 @@ export default function HomePage() {
   const currentFilterOptions = getAvailableFilterOptions(products, activeCategory);
   const activeFilterCount = countActiveFilters(filters) + (inStockOnly ? 1 : 0);
   const categoryPricePresets = getPricePresetsForCategory(activeCategory);
+
+  const handleViewModeChange = (mode: 'grid' | 'list') => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('zenexis_catalog_view_mode', mode);
+    } catch {}
+  };
+
+  const displayedProducts =
+    itemsPerPage === -1
+      ? filteredProducts
+      : filteredProducts.slice(0, itemsPerPage);
 
   const recentlyViewedProducts = recentlyViewedIds
     .map((id) => products.find((p) => p.id === id))
@@ -508,7 +532,7 @@ export default function HomePage() {
         {/* PRODUCT CATALOG SECTION */}
         <section id="catalog" className="pt-4 sm:pt-6 pb-12 sm:pb-16 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-bold mb-2 border border-cyan-500/20">
                 <SparklesIcon className="w-3.5 h-3.5" />
@@ -519,52 +543,9 @@ export default function HomePage() {
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                 {products.length > 0
-                  ? `Showing ${filteredProducts.length} verified products ready for pickup or island-wide delivery.`
+                  ? `Showing ${displayedProducts.length} of ${filteredProducts.length} verified products ready for pickup or island-wide delivery.`
                   : 'Genuine computer accessories, complete stationery, mobiles & unique gift items in Ambalangoda.'}
               </p>
-            </div>
-
-            {/* Sort & Filter Controls */}
-            <div className="flex items-center gap-2 self-start md:self-auto flex-wrap">
-              <button
-                type="button"
-                onClick={() => setIsFilterDrawerOpen(true)}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border shadow-sm dark:shadow-none ${
-                  activeFilterCount > 0
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-black shadow-md shadow-cyan-500/20'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
-                }`}
-                title="Open Advanced Filters"
-              >
-                <FilterIcon className="w-3.5 h-3.5" />
-                <span>Filters</span>
-                {activeFilterCount > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-
-              <label className="text-xs text-slate-700 dark:text-slate-400 flex items-center gap-1.5 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={inStockOnly}
-                  onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded text-cyan-500 focus:ring-0"
-                />
-                <span>In-Stock Only</span>
-              </label>
-
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-white shadow-sm dark:shadow-none focus:outline-none focus:border-cyan-500"
-              >
-                <option value="featured">Featured First</option>
-                <option value="price_low">Price: Low to High</option>
-                <option value="price_high">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-              </select>
             </div>
           </div>
 
@@ -593,528 +574,506 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* Categories Horizontal Selector */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-3 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  // Reset specific sub-category filters when changing main category
-                  setFilters((prev) => ({
-                    ...prev,
-                    brand: 'all',
-                    pageCount: 'all',
-                    ruling: 'all',
-                    ram: 'all',
-                    storage: 'all',
-                    quickPrice: 'all',
-                    minPrice: null,
-                    maxPrice: null,
-                  }));
-                }}
-                className={`px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 shadow-sm dark:shadow-none active:scale-95 ${
-                  activeCategory === cat.id
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-md shadow-cyan-500/25'
-                    : 'bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
-                }`}
-              >
-                {getCategoryIcon(cat.id)}
-                <span>{cat.name}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Quick Smart Filters Bar */}
-          <div className="space-y-2 mb-5">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-              {/* Filter Drawer Trigger Pill */}
-              <button
-                type="button"
-                onClick={() => setIsFilterDrawerOpen(true)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shrink-0 border ${
-                  activeFilterCount > 0
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
-                }`}
-              >
-                <FilterIcon className="w-3.5 h-3.5" />
-                <span>Filters</span>
-                {activeFilterCount > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-
-              <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
-
-              {/* Quick Brand Pills */}
-              <button
-                type="button"
-                onClick={() => setFilters((prev) => ({ ...prev, brand: 'all' }))}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
-                  filters.brand === 'all'
-                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-transparent shadow-sm'
-                    : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                }`}
-              >
-                All Brands
-              </button>
-
-              {currentFilterOptions.brands.slice(0, 10).map(({ brand, count }) => {
-                const isSelected = filters.brand.toLowerCase() === brand.toLowerCase();
-                return (
-                  <button
-                    key={brand}
-                    type="button"
-                    onClick={() =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        brand: isSelected ? 'all' : brand,
-                      }))
-                    }
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border flex items-center gap-1 ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 border-cyan-400 shadow-sm'
-                        : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
-                    }`}
-                  >
-                    <span>{brand}</span>
-                    <span className="text-[10px] opacity-70">({count})</span>
-                  </button>
-                );
-              })}
-
-              {/* Quick Price Range Presets */}
-              <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
-              {categoryPricePresets.slice(0, 3).map((p) => {
-                const isSelected = filters.quickPrice === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        quickPrice: isSelected ? 'all' : p.id,
-                        minPrice: isSelected ? null : p.min,
-                        maxPrice: isSelected ? null : p.max,
-                      }))
-                    }
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
-                      isSelected
-                        ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                        : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Contextual Sub-row: Book Pages & Rulings for Stationery */}
-            {(activeCategory === 'stationery' || activeCategory === 'school_bundles' || (activeCategory === 'all' && currentFilterOptions.pages.length > 0)) && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-xs">
-                {currentFilterOptions.pages.length > 0 && (
-                  <>
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0 flex items-center gap-1">
-                      <span>📄 Pages:</span>
-                    </span>
-                    {currentFilterOptions.pages.slice(0, 7).map(({ pages, count }) => {
-                      const isSelected = filters.pageCount === pages;
-                      return (
-                        <button
-                          key={pages}
-                          type="button"
-                          onClick={() =>
-                            setFilters((prev) => ({
-                              ...prev,
-                              pageCount: isSelected ? 'all' : pages,
-                            }))
-                          }
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
-                            isSelected
-                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
-                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                          }`}
-                        >
-                          {pages}
-                        </button>
-                      );
-                    })}
-                  </>
-                )}
-
-                {currentFilterOptions.rulings.length > 0 && (
-                  <>
-                    <div className="w-px h-4 bg-slate-200 dark:bg-slate-800 shrink-0 mx-1" />
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
-                      📏 Ruling:
-                    </span>
-                    {currentFilterOptions.rulings.slice(0, 5).map(({ ruling }) => {
-                      const isSelected = filters.ruling === ruling;
-                      return (
-                        <button
-                          key={ruling}
-                          type="button"
-                          onClick={() =>
-                            setFilters((prev) => ({
-                              ...prev,
-                              ruling: isSelected ? 'all' : ruling,
-                            }))
-                          }
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
-                            isSelected
-                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
-                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                          }`}
-                        >
-                          {ruling}
-                        </button>
-                      );
-                    })}
-                  </>
-                )}
-              </div>
-            )}
-
-            {/* Contextual Sub-row: RAM, Storage & Installment for Mobiles */}
-            {(activeCategory === 'mobile' || (activeCategory === 'all' && currentFilterOptions.rams.length > 0)) && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar text-xs">
-                {currentFilterOptions.rams.length > 0 && (
-                  <>
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
-                      ⚡ RAM:
-                    </span>
-                    {['4GB', '6GB', '8GB', '12GB'].map((ramVal) => {
-                      const isSelected = filters.ram === ramVal;
-                      return (
-                        <button
-                          key={ramVal}
-                          type="button"
-                          onClick={() =>
-                            setFilters((prev) => ({
-                              ...prev,
-                              ram: isSelected ? 'all' : ramVal,
-                            }))
-                          }
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
-                            isSelected
-                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
-                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                          }`}
-                        >
-                          {ramVal}
-                        </button>
-                      );
-                    })}
-                  </>
-                )}
-
-                {currentFilterOptions.storages.length > 0 && (
-                  <>
-                    <div className="w-px h-4 bg-slate-200 dark:bg-slate-800 shrink-0 mx-1" />
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
-                      💾 Storage:
-                    </span>
-                    {['64GB', '128GB', '256GB'].map((storageVal) => {
-                      const isSelected = filters.storage === storageVal;
-                      return (
-                        <button
-                          key={storageVal}
-                          type="button"
-                          onClick={() =>
-                            setFilters((prev) => ({
-                              ...prev,
-                              storage: isSelected ? 'all' : storageVal,
-                            }))
-                          }
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ${
-                            isSelected
-                              ? 'bg-cyan-500 text-slate-950 border-cyan-400'
-                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                          }`}
-                        >
-                          {storageVal}
-                        </button>
-                      );
-                    })}
-                  </>
-                )}
-
+          {/* Mobile & Tablet Categories & Filters Selector (Visible on screens < lg) */}
+          <div className="lg:hidden mb-4">
+            {/* Categories Horizontal Selector */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+              {CATEGORIES.map((cat) => (
                 <button
-                  type="button"
-                  onClick={() =>
+                  key={cat.id}
+                  onClick={() => {
+                    setActiveCategory(cat.id);
                     setFilters((prev) => ({
                       ...prev,
-                      snapPayOnly: !prev.snapPayOnly,
-                    }))
-                  }
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition shrink-0 border ml-1 ${
-                    filters.snapPayOnly
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400'
-                      : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                      brand: 'all',
+                      pageCount: 'all',
+                      ruling: 'all',
+                      ram: 'all',
+                      storage: 'all',
+                      quickPrice: 'all',
+                      minPrice: null,
+                      maxPrice: null,
+                    }));
+                  }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm dark:shadow-none active:scale-95 ${
+                    activeCategory === cat.id
+                      ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
+                      : 'bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  💳 SnapPay Easy Pay
+                  {getCategoryIcon(cat.id)}
+                  <span>{cat.name}</span>
                 </button>
+              ))}
+            </div>
+
+            {/* Quick Smart Filters Bar for Mobile */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+                {/* Filter Drawer Trigger Pill */}
+                <button
+                  type="button"
+                  onClick={() => setIsFilterDrawerOpen(true)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shrink-0 border ${
+                    activeFilterCount > 0
+                      ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
+                  }`}
+                >
+                  <FilterIcon className="w-3.5 h-3.5" />
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+
+                <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
+
+                {/* Quick Brand Pills */}
+                <button
+                  type="button"
+                  onClick={() => setFilters((prev) => ({ ...prev, brand: 'all' }))}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
+                    filters.brand === 'all'
+                      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-transparent shadow-sm'
+                      : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                  }`}
+                >
+                  All Brands
+                </button>
+
+                {currentFilterOptions.brands.slice(0, 8).map(({ brand, count }) => {
+                  const isSelected = filters.brand.toLowerCase() === brand.toLowerCase();
+                  return (
+                    <button
+                      key={brand}
+                      type="button"
+                      onClick={() =>
+                        setFilters((prev) => ({
+                          ...prev,
+                          brand: isSelected ? 'all' : brand,
+                        }))
+                      }
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border flex items-center gap-1 ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 border-amber-400 shadow-sm font-black'
+                          : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-amber-500/40'
+                      }`}
+                    >
+                      <span>{brand}</span>
+                      <span className="text-[10px] opacity-70">({count})</span>
+                    </button>
+                  );
+                })}
               </div>
-            )}
+            </div>
           </div>
 
-          {/* Active Applied Filters Strip */}
-          {activeFilterCount > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mb-4 p-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-xs animate-in fade-in">
-              <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300">
-                Active Filters:
-              </span>
+          {/* SIDE-BY-SIDE DESKTOP LAYOUT (Atlas MyShop Style Left Sidebar + Main Products) */}
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
+            {/* Desktop Left Sidebar (Vertical Categories Menu & Filter Panel) */}
+            <div className="hidden lg:block sticky top-24 self-start">
+              <DesktopFilterSidebar
+                products={products}
+                activeCategory={activeCategory}
+                setActiveCategory={setActiveCategory}
+                filters={filters}
+                setFilters={setFilters}
+                matchedCount={filteredProducts.length}
+              />
+            </div>
 
-              {filters.brand !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>Brand: {filters.brand}</span>
+            {/* Main Products Area */}
+            <div className="flex-1 min-w-0 w-full space-y-4">
+              {/* Product Toolbar (View Switcher, Items Count, Sort, In-Stock) */}
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                {/* Left side: Results Count & Mobile Filter Button */}
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => setFilters((p) => ({ ...p, brand: 'all' }))}
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove Brand filter"
+                    onClick={() => setIsFilterDrawerOpen(true)}
+                    className={`lg:hidden px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                      activeFilterCount > 0
+                        ? 'bg-amber-500 text-slate-950 border-amber-400 font-black'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    }`}
                   >
-                    ✕
+                    <FilterIcon className="w-3.5 h-3.5" />
+                    <span>Filter</span>
+                    {activeFilterCount > 0 && (
+                      <span className="w-4 h-4 rounded-full bg-slate-950 text-amber-300 text-[10px] flex items-center justify-center font-bold">
+                        {activeFilterCount}
+                      </span>
+                    )}
                   </button>
-                </span>
-              )}
 
-              {filters.pageCount !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>Pages: {filters.pageCount}</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, pageCount: 'all' }))}
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove Page filter"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {filters.ruling !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>Ruling: {filters.ruling}</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, ruling: 'all' }))}
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove Ruling filter"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {filters.ram !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>RAM: {filters.ram}</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, ram: 'all' }))}
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove RAM filter"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {filters.storage !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>Storage: {filters.storage}</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, storage: 'all' }))}
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove Storage filter"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {(filters.minPrice !== null || filters.maxPrice !== null) && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-bold border border-cyan-500/40">
-                  <span>
-                    Price: Rs. {filters.minPrice?.toLocaleString() ?? 0} -{' '}
-                    {filters.maxPrice ? `Rs. ${filters.maxPrice.toLocaleString()}` : 'Any'}
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                    Showing <strong className="text-amber-600 dark:text-amber-400">{displayedProducts.length}</strong> of{' '}
+                    <strong>{filteredProducts.length}</strong> products
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFilters((p) => ({
-                        ...p,
-                        minPrice: null,
-                        maxPrice: null,
-                        quickPrice: 'all',
-                      }))
-                    }
-                    className="hover:text-red-500 ml-0.5"
-                    title="Remove Price filter"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {filters.discountOnly && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 text-red-700 dark:text-red-300 font-bold border border-red-500/30">
-                  <span>Discounts Only</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, discountOnly: false }))}
-                    className="hover:text-red-500 ml-0.5"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              {filters.snapPayOnly && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30">
-                  <span>SnapPay Installments</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((p) => ({ ...p, snapPayOnly: false }))}
-                    className="hover:text-red-500 ml-0.5"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setFilters(INITIAL_FILTER_STATE);
-                  setInStockOnly(false);
-                }}
-                className="text-[11px] font-bold text-rose-500 hover:text-rose-600 hover:underline ml-auto"
-              >
-                Clear All Filters ✕
-              </button>
-            </div>
-          )}
-
-          {/* Product Grid */}
-          {isSyncing ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <div
-                  key={i}
-                  className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-3 sm:p-4 space-y-3 animate-pulse"
-                >
-                  <div className="w-full aspect-square bg-slate-200 dark:bg-slate-800 rounded-xl" />
-                  <div className="h-3.5 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4" />
-                  <div className="h-3 bg-slate-100 dark:bg-slate-800/60 rounded-md w-1/2" />
-                  <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded-xl w-full mt-2" />
                 </div>
-              ))}
-            </div>
-          ) : products.length === 0 ? (
-            <div className="text-center py-16 px-4 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-4 max-w-lg mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mx-auto border border-cyan-500/20">
-                <ShoppingBagIcon className="w-7 h-7" />
-              </div>
-              <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                  New Stock Arriving Soon!
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  අලුත් තොග ළඟදීම පැමිණේ...
-                </p>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
-                We are currently updating our Ambalangoda showroom catalog with the latest computer items, cables, and stationery. Looking for a specific item today? Message us directly on WhatsApp!
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-                <a
-                  href={createWhatsAppUrl(SHOP_CONFIG.whatsappNumber, 'Hi Zenexis, I want to inquire about available products and stock at your Ambalangoda showroom.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2"
-                >
-                  <WhatsAppIcon className="w-4 h-4 fill-slate-950" />
-                  <span>Inquire via WhatsApp</span>
-                </a>
-                <Link
-                  href="/school-season"
-                  className="px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-xs rounded-2xl border border-slate-200 dark:border-slate-700 transition flex items-center justify-center gap-2"
-                >
-                  <span>🎒</span>
-                  <span>School Booklist Hub</span>
-                </Link>
-              </div>
-            </div>
-          ) : filteredProducts.length === 0 ? (
-            <div className="text-center py-16 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-4 px-4 max-w-xl mx-auto">
-              {activeCategory === 'school_bundles' ? (
-                <>
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-3xl">
-                    📚
+
+                {/* Right side: Show items, Grid/List view switcher, In-Stock & Sort Dropdown */}
+                <div className="flex items-center gap-2.5 flex-wrap self-end sm:self-auto">
+                  {/* Show items per page (Atlas MyShop style: Show 12 / 24 / 48 / All) */}
+                  <div className="hidden md:flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-bold text-slate-600 dark:text-slate-300 mr-1">Show:</span>
+                    {[12, 24, 48, -1].map((count) => {
+                      const isSelected = itemsPerPage === count;
+                      return (
+                        <button
+                          key={count}
+                          type="button"
+                          onClick={() => setItemsPerPage(count)}
+                          className={`px-2 py-0.5 rounded-md font-mono text-[11px] font-bold transition ${
+                            isSelected
+                              ? 'bg-amber-500 text-slate-950 font-black'
+                              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400'
+                          }`}
+                        >
+                          {count === -1 ? 'All' : count}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                    Looking for Complete School Booklists?
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    We prepare complete school booklist packs for Grade 1 through A/L with an exclusive 10% School Season discount! You can upload your handwritten booklist or select your grade package.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <Link
-                      href="/school-season"
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-2"
-                    >
-                      <span>🎒 Upload School Booklist</span>
-                    </Link>
+
+                  <div className="hidden md:block w-px h-4 bg-slate-200 dark:bg-slate-800" />
+
+                  {/* Grid vs List View Switcher Buttons (Atlas MyShop Style) */}
+                  <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80">
                     <button
-                      onClick={() => setActiveCategory('stationery')}
-                      className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition"
+                      type="button"
+                      onClick={() => handleViewModeChange('grid')}
+                      className={`p-1.5 rounded-lg transition ${
+                        viewMode === 'grid'
+                          ? 'bg-white dark:bg-slate-900 text-amber-500 dark:text-amber-400 shadow-sm font-bold'
+                          : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                      }`}
+                      title="Grid View (සමචතුරස්‍ර දසුන)"
                     >
-                      Browse School & Stationery
+                      <GridIcon className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleViewModeChange('list')}
+                      className={`p-1.5 rounded-lg transition ${
+                        viewMode === 'list'
+                          ? 'bg-white dark:bg-slate-900 text-amber-500 dark:text-amber-400 shadow-sm font-bold'
+                          : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                      }`}
+                      title="List View (ලැයිස්තු දසුන)"
+                    >
+                      <ListIcon className="w-4 h-4" />
                     </button>
                   </div>
-                </>
-              ) : (
-                <>
-                  <ShoppingBagIcon className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-600 opacity-60" />
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">No products matched your search.</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Try searching for something else or ask our team on WhatsApp if we have it in Ambalangoda!
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSearchQuery('');
-                      setActiveCategory('all');
-                      setInStockOnly(false);
-                      setFilters(INITIAL_FILTER_STATE);
-                    }}
-                    className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-semibold rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 transition"
+
+                  {/* In-Stock Only */}
+                  <label className="text-xs text-slate-700 dark:text-slate-400 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={inStockOnly}
+                      onChange={(e) => setInStockOnly(e.target.checked)}
+                      className="rounded text-amber-500 focus:ring-0 w-3.5 h-3.5"
+                    />
+                    <span className="hidden sm:inline">In-Stock</span>
+                  </label>
+
+                  {/* Sort Dropdown */}
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none focus:border-amber-500"
                   >
-                    Reset All Filters
+                    <option value="featured">Featured First</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Active Applied Filters Strip */}
+              {activeFilterCount > 0 && (
+                <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs animate-in fade-in">
+                  <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300">
+                    Active Filters:
+                  </span>
+
+                  {filters.brand !== 'all' && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>Brand: {filters.brand}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, brand: 'all' }))}
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove Brand filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.pageCount !== 'all' && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>Pages: {filters.pageCount}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, pageCount: 'all' }))}
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove Page filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.ruling !== 'all' && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>Ruling: {filters.ruling}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, ruling: 'all' }))}
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove Ruling filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.ram !== 'all' && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>RAM: {filters.ram}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, ram: 'all' }))}
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove RAM filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.storage !== 'all' && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>Storage: {filters.storage}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, storage: 'all' }))}
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove Storage filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {(filters.minPrice !== null || filters.maxPrice !== null) && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold border border-amber-500/40">
+                      <span>
+                        Price: Rs. {filters.minPrice?.toLocaleString() ?? 0} -{' '}
+                        {filters.maxPrice ? `Rs. ${filters.maxPrice.toLocaleString()}` : 'Any'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFilters((p) => ({
+                            ...p,
+                            minPrice: null,
+                            maxPrice: null,
+                            quickPrice: 'all',
+                          }))
+                        }
+                        className="hover:text-red-500 ml-0.5"
+                        title="Remove Price filter"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.discountOnly && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 text-red-700 dark:text-red-300 font-bold border border-red-500/30">
+                      <span>Discounts Only</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, discountOnly: false }))}
+                        className="hover:text-red-500 ml-0.5"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  {filters.snapPayOnly && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30">
+                      <span>SnapPay Installments</span>
+                      <button
+                        type="button"
+                        onClick={() => setFilters((p) => ({ ...p, snapPayOnly: false }))}
+                        className="hover:text-red-500 ml-0.5"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFilters(INITIAL_FILTER_STATE);
+                      setInStockOnly(false);
+                    }}
+                    className="text-[11px] font-bold text-rose-500 hover:text-rose-600 hover:underline ml-auto"
+                  >
+                    Clear All Filters ✕
                   </button>
-                </>
+                </div>
+              )}
+
+              {/* Product Content: Grid View OR List View */}
+              {isSyncing ? (
+                <div className={viewMode === 'grid' ? "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4" : "space-y-3"}>
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                    <div
+                      key={i}
+                      className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-3 sm:p-4 space-y-3 animate-pulse"
+                    >
+                      <div className="w-full aspect-square bg-slate-200 dark:bg-slate-800 rounded-xl" />
+                      <div className="h-3.5 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4" />
+                      <div className="h-3 bg-slate-100 dark:bg-slate-800/60 rounded-md w-1/2" />
+                      <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded-xl w-full mt-2" />
+                    </div>
+                  ))}
+                </div>
+              ) : products.length === 0 ? (
+                <div className="text-center py-16 px-4 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-4 max-w-lg mx-auto">
+                  <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mx-auto border border-cyan-500/20">
+                    <ShoppingBagIcon className="w-7 h-7" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                      New Stock Arriving Soon!
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      අලුත් තොග ළඟදීම පැමිණේ...
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
+                    We are currently updating our Ambalangoda showroom catalog with the latest computer items, cables, and stationery. Looking for a specific item today? Message us directly on WhatsApp!
+                  </p>
+                  <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a
+                      href={createWhatsAppUrl(SHOP_CONFIG.whatsappNumber, 'Hi Zenexis, I want to inquire about available products and stock at your Ambalangoda showroom.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-slate-950" />
+                      <span>Inquire via WhatsApp</span>
+                    </a>
+                    <Link
+                      href="/school-season"
+                      className="px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-xs rounded-2xl border border-slate-200 dark:border-slate-700 transition flex items-center justify-center gap-2"
+                    >
+                      <span>🎒</span>
+                      <span>School Booklist Hub</span>
+                    </Link>
+                  </div>
+                </div>
+              ) : filteredProducts.length === 0 ? (
+                <div className="text-center py-16 bg-white dark:bg-slate-900/40 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none space-y-4 px-4 max-w-xl mx-auto">
+                  {activeCategory === 'school_bundles' ? (
+                    <>
+                      <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-3xl">
+                        📚
+                      </div>
+                      <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                        Looking for Complete School Booklists?
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        We prepare complete school booklist packs for Grade 1 through A/L with an exclusive 10% School Season discount! You can upload your handwritten booklist or select your grade package.
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <Link
+                          href="/school-season"
+                          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-2"
+                        >
+                          <span>🎒 Upload School Booklist</span>
+                        </Link>
+                        <button
+                          onClick={() => setActiveCategory('stationery')}
+                          className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition"
+                        >
+                          Browse School & Stationery
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBagIcon className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-600 opacity-60" />
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">No products matched your search.</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        Try clearing some filters or ask our team on WhatsApp if we have it in Ambalangoda!
+                      </p>
+                      <button
+                        onClick={() => {
+                          setSearchQuery('');
+                          setActiveCategory('all');
+                          setInStockOnly(false);
+                          setFilters(INITIAL_FILTER_STATE);
+                        }}
+                        className="px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow transition hover:bg-amber-400"
+                      >
+                        Reset All Filters
+                      </button>
+                    </>
+                  )}
+                </div>
+              ) : viewMode === 'grid' ? (
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
+                  {displayedProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onOpenDetails={(p) => setSelectedProduct(p)}
+                      onInstantBuy={handleInstantBuy}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {displayedProducts.map((product) => (
+                    <ProductListItem
+                      key={product.id}
+                      product={product}
+                      onOpenDetails={(p) => setSelectedProduct(p)}
+                      onInstantBuy={handleInstantBuy}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {/* Load More Button when there are more items to display */}
+              {itemsPerPage !== -1 && filteredProducts.length > displayedProducts.length && (
+                <div className="pt-6 pb-2 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setItemsPerPage((prev) => prev + 24)}
+                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20 transition active:scale-95 inline-flex items-center gap-2"
+                  >
+                    <span>Load More Products</span>
+                    <span className="px-2 py-0.5 rounded-full bg-slate-950/20 text-slate-950 text-[10px]">
+                      +{filteredProducts.length - displayedProducts.length} more
+                    </span>
+                  </button>
+                </div>
               )}
             </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2.5 sm:gap-5">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onOpenDetails={(p) => setSelectedProduct(p)}
-                  onInstantBuy={handleInstantBuy}
-                />
-              ))}
-            </div>
-          )}
+          </div>
 
           {/* Recently Viewed Products (Daraz & Amazon Style Browsing History) */}
           {recentlyViewedProducts.length > 0 && (
