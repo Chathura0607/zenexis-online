@@ -30,6 +30,7 @@ interface DesktopFilterSidebarProps {
   filters: FilterState;
   setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
   matchedCount: number;
+  onCollapse?: () => void;
 }
 
 export const DesktopFilterSidebar: React.FC<DesktopFilterSidebarProps> = ({
@@ -39,6 +40,7 @@ export const DesktopFilterSidebar: React.FC<DesktopFilterSidebarProps> = ({
   filters,
   setFilters,
   matchedCount,
+  onCollapse,
 }) => {
   const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(true);
   const options = getAvailableFilterOptions(products, activeCategory);
@@ -168,25 +170,38 @@ export const DesktopFilterSidebar: React.FC<DesktopFilterSidebarProps> = ({
         {/* Card Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <FilterIcon className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+            <FilterIcon className="w-4 h-4 text-amber-500" />
             <h3 className="font-black text-slate-900 dark:text-white uppercase tracking-wider text-xs">
               Filters
             </h3>
             {activeCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black text-[9px]">
+              <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[9px]">
                 {activeCount}
               </span>
             )}
           </div>
-          {activeCount > 0 && (
-            <button
-              type="button"
-              onClick={() => setFilters(INITIAL_FILTER_STATE)}
-              className="text-[11px] font-bold text-rose-500 hover:text-rose-600 hover:underline"
-            >
-              Reset All
-            </button>
-          )}
+          <div className="flex items-center gap-2">
+            {activeCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setFilters(INITIAL_FILTER_STATE)}
+                className="text-[11px] font-bold text-rose-500 hover:text-rose-600 hover:underline"
+              >
+                Reset
+              </button>
+            )}
+            {onCollapse && (
+              <button
+                type="button"
+                onClick={onCollapse}
+                className="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold transition flex items-center gap-1 border border-slate-200 dark:border-slate-700"
+                title="Hide sidebar to the left (වමට සඟවන්න)"
+              >
+                <span>◀</span>
+                <span>Hide</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* SECTION A: FILTER BY PRICE */}

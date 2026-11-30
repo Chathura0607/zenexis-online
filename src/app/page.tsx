@@ -75,6 +75,7 @@ export default function HomePage() {
   // Catalog View Mode & Display Limit (Grid vs List like Atlas MyShop)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [itemsPerPage, setItemsPerPage] = useState<number>(24);
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true);
 
   // Modals state
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -142,6 +143,10 @@ export default function HomePage() {
       const savedView = localStorage.getItem('zenexis_catalog_view_mode');
       if (savedView === 'grid' || savedView === 'list') {
         setViewMode(savedView);
+      }
+      const savedSidebar = localStorage.getItem('zenexis_desktop_sidebar_open');
+      if (savedSidebar !== null) {
+        setIsDesktopSidebarOpen(savedSidebar === 'true');
       }
     } catch {}
 
@@ -233,6 +238,16 @@ export default function HomePage() {
     try {
       localStorage.setItem('zenexis_catalog_view_mode', mode);
     } catch {}
+  };
+
+  const toggleDesktopSidebar = () => {
+    setIsDesktopSidebarOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('zenexis_desktop_sidebar_open', String(next));
+      } catch {}
+      return next;
+    });
   };
 
   const displayedProducts =
@@ -574,123 +589,163 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* Mobile & Tablet Categories & Filters Selector (Visible on screens < lg) */}
+          {/* Categories Horizontal Selector (Universal Top Bar across Desktop & Mobile) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setFilters((prev) => ({
+                    ...prev,
+                    brand: 'all',
+                    pageCount: 'all',
+                    ruling: 'all',
+                    ram: 'all',
+                    storage: 'all',
+                    quickPrice: 'all',
+                    minPrice: null,
+                    maxPrice: null,
+                  }));
+                }}
+                className={`px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 shadow-sm dark:shadow-none active:scale-95 ${
+                  activeCategory === cat.id
+                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
+                    : 'bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                {getCategoryIcon(cat.id)}
+                <span>{cat.name}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Collapsed Left Floating Sidebar Tab (When desktop sidebar is scrolled/closed to the left) */}
+          {!isDesktopSidebarOpen && (
+            <button
+              type="button"
+              onClick={toggleDesktopSidebar}
+              className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs py-3.5 px-2.5 rounded-r-2xl shadow-2xl shadow-amber-500/30 items-center gap-2 transition-all hover:pl-3.5 group cursor-pointer border border-amber-400/80 border-l-0"
+              title="Open Filters Sidebar (පෙරහන් විවෘත කරන්න)"
+            >
+              <FilterIcon className="w-4 h-4 text-slate-950" />
+              <span className="[writing-mode:vertical-lr] rotate-180 uppercase tracking-widest text-[11px] font-black text-slate-950">
+                Filters
+              </span>
+              {activeFilterCount > 0 && (
+                <span className="w-4 h-4 rounded-full bg-slate-950 text-amber-300 text-[10px] flex items-center justify-center font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          )}
+
+          {/* Quick Smart Filters Bar for Mobile & Compact Screens */}
           <div className="lg:hidden mb-4">
-            {/* Categories Horizontal Selector */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => {
-                    setActiveCategory(cat.id);
-                    setFilters((prev) => ({
-                      ...prev,
-                      brand: 'all',
-                      pageCount: 'all',
-                      ruling: 'all',
-                      ram: 'all',
-                      storage: 'all',
-                      quickPrice: 'all',
-                      minPrice: null,
-                      maxPrice: null,
-                    }));
-                  }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm dark:shadow-none active:scale-95 ${
-                    activeCategory === cat.id
-                      ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
-                      : 'bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
-                  }`}
-                >
-                  {getCategoryIcon(cat.id)}
-                  <span>{cat.name}</span>
-                </button>
-              ))}
-            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+              {/* Filter Drawer Trigger Pill */}
+              <button
+                type="button"
+                onClick={() => setIsFilterDrawerOpen(true)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shrink-0 border ${
+                  activeFilterCount > 0
+                    ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
+                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-amber-500/50'
+                }`}
+              >
+                <FilterIcon className="w-3.5 h-3.5" />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="w-4 h-4 rounded-full bg-slate-950 text-amber-300 text-[10px] flex items-center justify-center font-bold">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
 
-            {/* Quick Smart Filters Bar for Mobile */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-                {/* Filter Drawer Trigger Pill */}
-                <button
-                  type="button"
-                  onClick={() => setIsFilterDrawerOpen(true)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shrink-0 border ${
-                    activeFilterCount > 0
-                      ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
-                  }`}
-                >
-                  <FilterIcon className="w-3.5 h-3.5" />
-                  <span>Filters</span>
-                  {activeFilterCount > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-slate-950 text-cyan-300 text-[10px] flex items-center justify-center font-bold">
-                      {activeFilterCount}
-                    </span>
-                  )}
-                </button>
+              <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
 
-                <div className="w-px h-5 bg-slate-200 dark:bg-slate-800 shrink-0 mx-0.5" />
+              {/* Quick Brand Pills */}
+              <button
+                type="button"
+                onClick={() => setFilters((prev) => ({ ...prev, brand: 'all' }))}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
+                  filters.brand === 'all'
+                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-transparent shadow-sm'
+                    : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                }`}
+              >
+                All Brands
+              </button>
 
-                {/* Quick Brand Pills */}
-                <button
-                  type="button"
-                  onClick={() => setFilters((prev) => ({ ...prev, brand: 'all' }))}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
-                    filters.brand === 'all'
-                      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-transparent shadow-sm'
-                      : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400'
-                  }`}
-                >
-                  All Brands
-                </button>
-
-                {currentFilterOptions.brands.slice(0, 8).map(({ brand, count }) => {
-                  const isSelected = filters.brand.toLowerCase() === brand.toLowerCase();
-                  return (
-                    <button
-                      key={brand}
-                      type="button"
-                      onClick={() =>
-                        setFilters((prev) => ({
-                          ...prev,
-                          brand: isSelected ? 'all' : brand,
-                        }))
-                      }
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border flex items-center gap-1 ${
-                        isSelected
-                          ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 border-amber-400 shadow-sm font-black'
-                          : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-amber-500/40'
-                      }`}
-                    >
-                      <span>{brand}</span>
-                      <span className="text-[10px] opacity-70">({count})</span>
-                    </button>
-                  );
-                })}
-              </div>
+              {currentFilterOptions.brands.slice(0, 8).map(({ brand, count }) => {
+                const isSelected = filters.brand.toLowerCase() === brand.toLowerCase();
+                return (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        brand: isSelected ? 'all' : brand,
+                      }))
+                    }
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border flex items-center gap-1 ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 border-amber-400 shadow-sm font-black'
+                        : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-amber-500/40'
+                    }`}
+                  >
+                    <span>{brand}</span>
+                    <span className="text-[10px] opacity-70">({count})</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* SIDE-BY-SIDE DESKTOP LAYOUT (Atlas MyShop Style Left Sidebar + Main Products) */}
           <div className="flex flex-col lg:flex-row gap-6 items-start">
-            {/* Desktop Left Sidebar (Vertical Categories Menu & Filter Panel) */}
-            <div className="hidden lg:block sticky top-24 self-start">
-              <DesktopFilterSidebar
-                products={products}
-                activeCategory={activeCategory}
-                setActiveCategory={setActiveCategory}
-                filters={filters}
-                setFilters={setFilters}
-                matchedCount={filteredProducts.length}
-              />
-            </div>
+            {/* Desktop Left Sidebar (Collapsible with smooth animation) */}
+            {isDesktopSidebarOpen && (
+              <div className="hidden lg:block sticky top-24 self-start animate-in slide-in-from-left duration-300 shrink-0">
+                <DesktopFilterSidebar
+                  products={products}
+                  activeCategory={activeCategory}
+                  setActiveCategory={setActiveCategory}
+                  filters={filters}
+                  setFilters={setFilters}
+                  matchedCount={filteredProducts.length}
+                  onCollapse={toggleDesktopSidebar}
+                />
+              </div>
+            )}
 
             {/* Main Products Area */}
             <div className="flex-1 min-w-0 w-full space-y-4">
-              {/* Product Toolbar (View Switcher, Items Count, Sort, In-Stock) */}
+              {/* Product Toolbar (View Switcher, Items Count, Sort, In-Stock, Toggle Sidebar) */}
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                {/* Left side: Results Count & Mobile Filter Button */}
-                <div className="flex items-center gap-3">
+                {/* Left side: Results Count, Mobile Filter Button, Desktop Sidebar Toggle */}
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  {/* Desktop Sidebar Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={toggleDesktopSidebar}
+                    className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+                      isDesktopSidebarOpen
+                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 border-amber-400 font-black shadow-sm'
+                    }`}
+                    title={isDesktopSidebarOpen ? 'Hide Filters Sidebar (වමට සඟවන්න)' : 'Show Filters Sidebar (පෙරහන් පෙන්වන්න)'}
+                  >
+                    <span>{isDesktopSidebarOpen ? '◀ Hide Filters' : '▶ Show Filters'}</span>
+                    {!isDesktopSidebarOpen && activeFilterCount > 0 && (
+                      <span className="w-4 h-4 rounded-full bg-slate-950 text-amber-300 text-[10px] flex items-center justify-center font-bold">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </button>
+
+                  {/* Mobile Filter Button */}
                   <button
                     type="button"
                     onClick={() => setIsFilterDrawerOpen(true)}
@@ -1034,7 +1089,13 @@ export default function HomePage() {
                   )}
                 </div>
               ) : viewMode === 'grid' ? (
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
+                <div
+                  className={
+                    isDesktopSidebarOpen
+                      ? "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4"
+                      : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 2xl:grid-cols-5 gap-2.5 sm:gap-4"
+                  }
+                >
                   {displayedProducts.map((product) => (
                     <ProductCard
                       key={product.id}
