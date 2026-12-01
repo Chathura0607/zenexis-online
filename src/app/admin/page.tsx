@@ -26,8 +26,10 @@ import {
   BarChartIcon,
   BookOpenIcon,
   EditIcon,
+  MegaphoneIcon,
+  ImageIcon,
 } from '@/components/icons';
-import { Product, Order, SchoolListRequest, ProductCategory, OrderStatus, StudyResource, StudyResourceCategory } from '@/types';
+import { Product, Order, SchoolListRequest, ProductCategory, OrderStatus, StudyResource, StudyResourceCategory, PromoAd, PromoAdTheme } from '@/types';
 import {
   getStoredProducts,
   saveStoredProducts,
@@ -50,6 +52,12 @@ import {
   updateStudyResource,
   deleteStudyResource,
   syncResourcesWithFirestore,
+  getStoredPromoAds,
+  addPromoAd,
+  updatePromoAd,
+  deletePromoAd,
+  syncPromoAdsWithFirestore,
+  resetPromoAdsToDefault,
 } from '@/lib/storage';
 import { analyzeProductWithAI, testGeminiApiKey } from '@/lib/gemini';
 import { SHOP_CONFIG, CATEGORIES, SCHOOL_GRADES, getProductDisplayImage, getCategoryFallbackImage, STUDY_COLLECTIONS } from '@/lib/constants';
@@ -96,7 +104,7 @@ export default function AdminPage() {
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   // Tabs
-  const [activeTab, setActiveTab] = useState<'analytics' | 'orders' | 'school' | 'products' | 'resources' | 'ai_add' | 'broadcast' | 'firestore'>('orders');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'orders' | 'school' | 'products' | 'ads' | 'resources' | 'ai_add' | 'broadcast' | 'firestore'>('orders');
 
   // Business Intelligence & Profit Analytics State
   const [analyticsTimeframe, setAnalyticsTimeframe] = useState<'all' | 'today' | '7days' | '30days'>('all');
@@ -109,6 +117,24 @@ export default function AdminPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [schoolRequests, setSchoolRequests] = useState<SchoolListRequest[]>([]);
   const [studyResources, setStudyResources] = useState<StudyResource[]>([]);
+  const [promoAds, setPromoAds] = useState<PromoAd[]>([]);
+
+  // Promo Ads Modal & Creation State
+  const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
+  const [editingPromoAd, setEditingPromoAd] = useState<PromoAd | null>(null);
+  const [adTitle, setAdTitle] = useState('');
+  const [adSubtitle, setAdSubtitle] = useState('');
+  const [adBadge, setAdBadge] = useState('🔥 HOT DEAL');
+  const [adImage, setAdImage] = useState('');
+  const [adHighlightPrice, setAdHighlightPrice] = useState('');
+  const [adCtaText, setAdCtaText] = useState('View Deal');
+  const [adLinkedProductId, setAdLinkedProductId] = useState('');
+  const [adLinkedCategory, setAdLinkedCategory] = useState<ProductCategory | 'all'>('all');
+  const [adLinkedSearchQuery, setAdLinkedSearchQuery] = useState('');
+  const [adAccentTheme, setAdAccentTheme] = useState<PromoAdTheme>('amber');
+  const [adIsActive, setAdIsActive] = useState(true);
+  const [isSavingAd, setIsSavingAd] = useState(false);
+  const [adProductSearch, setAdProductSearch] = useState('');
 
   // Study Resources Management State
   const [isResourceModalOpen, setIsResourceModalOpen] = useState(false);
@@ -207,6 +233,7 @@ export default function AdminPage() {
     setOrders(getStoredOrders());
     setSchoolRequests(getStoredSchoolRequests());
     setStudyResources(getStoredResources());
+    setPromoAds(getStoredPromoAds());
   };
 
   const syncAllFromCloud = async () => {
@@ -217,6 +244,7 @@ export default function AdminPage() {
         syncSchoolRequestsWithFirestore(),
         syncProductsWithFirestore(),
         syncResourcesWithFirestore(),
+        syncPromoAdsWithFirestore(),
       ]);
       loadData();
     } catch (err) {
@@ -295,12 +323,14 @@ export default function AdminPage() {
     window.addEventListener('zenexis_orders_updated', loadData);
     window.addEventListener('zenexis_school_updated', loadData);
     window.addEventListener('zenexis_resources_updated', loadData);
+    window.addEventListener('zenexis_promo_ads_updated', loadData);
     return () => {
       clearInterval(pollInterval);
       window.removeEventListener('zenexis_products_updated', loadData);
       window.removeEventListener('zenexis_orders_updated', loadData);
       window.removeEventListener('zenexis_school_updated', loadData);
       window.removeEventListener('zenexis_resources_updated', loadData);
+      window.removeEventListener('zenexis_promo_ads_updated', loadData);
     };
   }, []);
 
@@ -815,6 +845,125 @@ export default function AdminPage() {
       await deleteStudyResource(id);
       loadData();
       setActionFeedbackMsg(`✓ Deleted "${title}".`);
+      setTimeout(() => setActionFeedbackMsg(null), 3500);
+    }
+  };
+
+  // --- PROMO ADS MANAGEMENT HANDLERS ---
+  const openPromoAdModal = (adToEdit?: PromoAd) => {
+    if (adToEdit) {
+      setEditingPromoAd(adToEdit);
+      setAdTitle(adToEdit.title);
+      setAdSubtitle(adToEdit.subtitle || '');
+      setAdBadge(adToEdit.badge || '🔥 HOT DEAL');
+      setAdImage(adToEdit.image || '');
+      setAdHighlightPrice(adToEdit.highlightPrice || '');
+      setAdCtaText(adToEdit.ctaText || 'View Deal');
+      setAdLinkedProductId(adToEdit.linkedProductId || '');
+      setAdLinkedCategory(adToEdit.linkedCategory || 'all');
+      setAdLinkedSearchQuery(adToEdit.linkedSearchQuery || '');
+      setAdAccentTheme(adToEdit.accentTheme || 'amber');
+      setAdIsActive(adToEdit.isActive !== false);
+    } else {
+      setEditingPromoAd(null);
+      setAdTitle('');
+      setAdSubtitle('');
+      setAdBadge('🔥 HOT DEAL');
+      setAdImage('');
+      setAdHighlightPrice('');
+      setAdCtaText('View Deal');
+      setAdLinkedProductId('');
+      setAdLinkedCategory('all');
+      setAdLinkedSearchQuery('');
+      setAdAccentTheme('amber');
+      setAdIsActive(true);
+    }
+    setAdProductSearch('');
+    setIsPromoModalOpen(true);
+  };
+
+  const handlePromoImageFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImageToDataUrl(file, 900, 900, 0.78);
+      setAdImage(compressed);
+    } catch {
+      alert('Failed to process uploaded image.');
+    }
+  };
+
+  const handleSelectProductForAd = (prod: Product) => {
+    setAdLinkedProductId(prod.id);
+    setAdLinkedCategory(prod.category);
+    if (!adTitle.trim()) setAdTitle(prod.name);
+    if (!adImage.trim()) setAdImage(getProductDisplayImage(prod));
+    if (!adHighlightPrice.trim()) setAdHighlightPrice(`Rs. ${prod.price.toLocaleString()}`);
+    if (!adSubtitle.trim()) setAdSubtitle(prod.nameSi || prod.description.slice(0, 110));
+    setAdProductSearch('');
+  };
+
+  const handleSavePromoAd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!adTitle.trim()) {
+      alert('Please enter a Promo Ad title.');
+      return;
+    }
+
+    setIsSavingAd(true);
+    const adData: PromoAd = {
+      id: editingPromoAd ? editingPromoAd.id : `ad-${Date.now()}`,
+      title: adTitle.trim(),
+      subtitle: adSubtitle.trim() || undefined,
+      badge: adBadge.trim() || undefined,
+      image: adImage.trim() || getCategoryFallbackImage(adLinkedCategory === 'all' ? 'mobile' : adLinkedCategory),
+      highlightPrice: adHighlightPrice.trim() || undefined,
+      ctaText: adCtaText.trim() || 'View Deal',
+      linkedProductId: adLinkedProductId || undefined,
+      linkedProductIds: adLinkedProductId ? [adLinkedProductId] : editingPromoAd?.linkedProductIds,
+      linkedCategory: adLinkedCategory,
+      linkedSearchQuery: adLinkedSearchQuery.trim() || undefined,
+      accentTheme: adAccentTheme,
+      isActive: adIsActive,
+      createdAt: editingPromoAd ? editingPromoAd.createdAt : new Date().toISOString(),
+    };
+
+    const res = editingPromoAd ? await updatePromoAd(adData) : await addPromoAd(adData);
+    setIsSavingAd(false);
+
+    if (res.success) {
+      loadData();
+      setIsPromoModalOpen(false);
+      setActionFeedbackMsg(
+        editingPromoAd
+          ? `✓ Promo Ad "${adData.title}" updated and published live!`
+          : `✓ Promo Ad "${adData.title}" published to storefront Hero Showcase!`
+      );
+      setTimeout(() => setActionFeedbackMsg(null), 4500);
+    } else {
+      alert(`Failed to save promo ad: ${res.error || 'Unknown error'}`);
+    }
+  };
+
+  const handleTogglePromoActive = async (ad: PromoAd) => {
+    await updatePromoAd({ ...ad, isActive: !ad.isActive });
+    loadData();
+  };
+
+  const handleDeletePromoAd = async (id: string, title: string) => {
+    if (confirm(`Delete promo ad "${title}"?`)) {
+      await deletePromoAd(id);
+      loadData();
+      setActionFeedbackMsg(`✓ Deleted promo ad "${title}".`);
+      setTimeout(() => setActionFeedbackMsg(null), 3500);
+    }
+  };
+
+  const handleResetDefaultAds = async () => {
+    if (confirm('Restore the default Zenexis Promo Ads showcase posts?')) {
+      await resetPromoAdsToDefault();
+      loadData();
+      setActionFeedbackMsg('✓ Default Promo Ads restored.');
       setTimeout(() => setActionFeedbackMsg(null), 3500);
     }
   };
@@ -1504,6 +1653,18 @@ export default function AdminPage() {
           >
             <ShoppingBagIcon className="w-4 h-4" />
             <span>Products ({products.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('ads')}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'ads'
+                ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/25 font-black'
+                : 'text-amber-400 hover:text-white hover:bg-amber-500/10 border border-amber-500/20'
+            }`}
+          >
+            <MegaphoneIcon className="w-4 h-4" />
+            <span>📣 Promo Ads ({promoAds.filter((a) => a.isActive !== false).length})</span>
           </button>
 
           <button
@@ -3767,6 +3928,124 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* TAB: PROMO ADS MANAGER */}
+        {activeTab === 'ads' && (
+          <div className="space-y-6">
+            {/* Header Card */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-amber-500/30 rounded-3xl p-6 shadow-xl">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center border border-amber-500/30 shadow-md">
+                  <MegaphoneIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-white">Product Promotional Posts & Hero Ads</h3>
+                  <p className="text-xs text-slate-400">
+                    Create visual product promo posts that rotate automatically inside the homepage Hero Showcase & All-Ads Gallery!
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={handleResetDefaultAds}
+                  className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition"
+                >
+                  Restore Defaults
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openPromoAdModal()}
+                  className="px-4 py-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-amber-500/25 transition flex items-center gap-1.5 transform active:scale-95"
+                >
+                  <PlusIcon className="w-4 h-4" />
+                  <span>+ Create Promo Ad Post</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Ads Grid */}
+            {promoAds.length === 0 ? (
+              <div className="text-center py-14 bg-slate-900/50 rounded-3xl border border-slate-800 space-y-3">
+                <MegaphoneIcon className="w-10 h-10 mx-auto text-slate-600" />
+                <p className="text-sm font-bold text-white">No Promotional Ads Created Yet</p>
+                <p className="text-xs text-slate-400">Create a product promo post or restore defaults to promote your items in the Hero banner.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {promoAds.map((ad) => (
+                  <div
+                    key={ad.id}
+                    className={`rounded-3xl border p-4 bg-slate-900 flex flex-col justify-between gap-4 transition ${
+                      ad.isActive !== false ? 'border-slate-800 hover:border-amber-500/40' : 'border-slate-800/50 opacity-60'
+                    }`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-black">
+                          {ad.badge || 'PROMO POST'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePromoActive(ad)}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border transition ${
+                            ad.isActive !== false
+                              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                              : 'bg-slate-800 text-slate-400 border-slate-700'
+                          }`}
+                        >
+                          {ad.isActive !== false ? '● Active' : 'Paused'}
+                        </button>
+                      </div>
+
+                      <div className="flex gap-3 items-center">
+                        <div className="w-20 h-20 rounded-xl bg-slate-950 border border-slate-800 p-1.5 flex items-center justify-center shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={ad.image || getCategoryFallbackImage(ad.linkedCategory || 'mobile')}
+                            alt={ad.title}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h4 className="text-sm font-black text-white line-clamp-2">{ad.title}</h4>
+                          {ad.highlightPrice && (
+                            <p className="text-xs font-bold text-amber-400">{ad.highlightPrice}</p>
+                          )}
+                          <p className="text-[11px] text-slate-400 line-clamp-2">{ad.subtitle}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                      <div className="text-[10px] text-slate-500 font-mono truncate">
+                        Theme: {ad.accentTheme || 'cyan'} {ad.linkedCategory ? `• ${ad.linkedCategory}` : ''}
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => openPromoAdModal(ad)}
+                          className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeletePromoAd(ad.id, ad.title)}
+                          className="p-1.5 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                          title="Delete Promo Ad"
+                        >
+                          <Trash2Icon className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* TAB 6: FIRESTORE DATABASE & POS SYNC */}
         {activeTab === 'firestore' && (
           <div className="max-w-3xl mx-auto space-y-6">
@@ -5022,6 +5301,272 @@ export default function AdminPage() {
                       <span>{editingResource ? 'Update Resource' : 'Publish Resource'}</span>
                     </>
                   )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* CREATE / EDIT PROMO AD MODAL */}
+      {isPromoModalOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-slate-900 border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-5 my-8 animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <MegaphoneIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-black text-white">
+                    {editingPromoAd ? 'Edit Product Promo Ad' : 'Create Product Promo Ad Post'}
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    Appears in the rotating Hero Showcase & All-Ads Gallery Modal
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPromoModalOpen(false)}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
+              >
+                <XIcon className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSavePromoAd} className="space-y-4">
+              {/* Quick Pick Product from Store */}
+              <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                <label className="text-xs font-bold text-cyan-400 block">
+                  🔍 Quick-Fill from Existing Store Product (Optional):
+                </label>
+                <input
+                  type="text"
+                  value={adProductSearch}
+                  onChange={(e) => setAdProductSearch(e.target.value)}
+                  placeholder="Type Samsung, Atlas, Xiaomi, Bag... to link & auto-fill details"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                />
+                {adProductSearch.trim().length > 1 && (
+                  <div className="max-h-36 overflow-y-auto divide-y divide-slate-800 bg-slate-900 rounded-xl border border-slate-800">
+                    {products
+                      .filter((p) =>
+                        p.name.toLowerCase().includes(adProductSearch.toLowerCase())
+                      )
+                      .slice(0, 6)
+                      .map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => handleSelectProductForAd(p)}
+                          className="w-full px-3 py-2 text-left hover:bg-slate-800 flex items-center justify-between gap-2 text-xs transition"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={getProductDisplayImage(p)}
+                              alt={p.name}
+                              className="w-7 h-7 rounded object-contain bg-white shrink-0"
+                            />
+                            <span className="text-white font-semibold truncate">{p.name}</span>
+                          </div>
+                          <span className="text-amber-400 font-bold shrink-0">
+                            Rs. {p.price.toLocaleString()}
+                          </span>
+                        </button>
+                      ))}
+                  </div>
+                )}
+                {adLinkedProductId && (
+                  <div className="flex items-center justify-between text-[11px] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                    <span>✓ Linked Product ID: {adLinkedProductId}</span>
+                    <button
+                      type="button"
+                      onClick={() => setAdLinkedProductId('')}
+                      className="text-rose-400 hover:underline ml-2"
+                    >
+                      Unlink
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Poster Image Upload / URL + Preview */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                <div className="aspect-square rounded-2xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                  {adImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={adImage} alt="Ad Preview" className="w-full h-full object-contain" />
+                  ) : (
+                    <div className="text-center text-slate-600 text-xs space-y-1">
+                      <ImageIcon className="w-7 h-7 mx-auto" />
+                      <p>Poster Preview</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="sm:col-span-2 space-y-2.5">
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 block mb-1">
+                      Upload Ad Flyer / Graphic Photo:
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePromoImageFileUpload}
+                      className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 block mb-1">
+                      Or Paste Image URL:
+                    </label>
+                    <input
+                      type="text"
+                      value={adImage}
+                      onChange={(e) => setAdImage(e.target.value)}
+                      placeholder="https://..."
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-cyan-400 font-mono focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Title & Badge */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2 space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">
+                    Promo Title: <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={adTitle}
+                    onChange={(e) => setAdTitle(e.target.value)}
+                    placeholder="e.g. Samsung A06 Flash Sale!"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">Top Badge:</label>
+                  <input
+                    type="text"
+                    value={adBadge}
+                    onChange={(e) => setAdBadge(e.target.value)}
+                    placeholder="🔥 HOT DEAL"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+              </div>
+
+              {/* Caption */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-300 block">
+                  Promo Caption (Sinhala or English):
+                </label>
+                <textarea
+                  rows={2}
+                  value={adSubtitle}
+                  onChange={(e) => setAdSubtitle(e.target.value)}
+                  placeholder="Write catchy promotional offer text..."
+                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500 resize-none"
+                />
+              </div>
+
+              {/* Price, CTA, Theme */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">Offer / Price Tag:</label>
+                  <input
+                    type="text"
+                    value={adHighlightPrice}
+                    onChange={(e) => setAdHighlightPrice(e.target.value)}
+                    placeholder="e.g. From Rs. 39,649"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-amber-400 font-bold focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">Button Text:</label>
+                  <input
+                    type="text"
+                    value={adCtaText}
+                    onChange={(e) => setAdCtaText(e.target.value)}
+                    placeholder="View Deal"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">Color Theme:</label>
+                  <select
+                    value={adAccentTheme}
+                    onChange={(e) => setAdAccentTheme(e.target.value as PromoAdTheme)}
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="amber">Amber / Orange</option>
+                    <option value="cyan">Cyan / Blue</option>
+                    <option value="emerald">Emerald / Green</option>
+                    <option value="purple">Purple / Indigo</option>
+                    <option value="rose">Rose / Pink</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Linked Category & Search Filter */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">Linked Category:</label>
+                  <select
+                    value={adLinkedCategory}
+                    onChange={(e) => setAdLinkedCategory(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-300 block">
+                    Catalog Filter Keyword (Optional):
+                  </label>
+                  <input
+                    type="text"
+                    value={adLinkedSearchQuery}
+                    onChange={(e) => setAdLinkedSearchQuery(e.target.value)}
+                    placeholder="e.g. Samsung A06 or Atlas"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={adIsActive}
+                  onChange={(e) => setAdIsActive(e.target.checked)}
+                  className="accent-amber-500 w-4 h-4 rounded"
+                />
+                <span>Show Live on Homepage Hero Showcase</span>
+              </label>
+
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setIsPromoModalOpen(false)}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSavingAd}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs transition shadow-lg shadow-amber-500/25 disabled:opacity-50 flex items-center gap-1.5"
+                >
+                  <CheckIcon className="w-4 h-4" />
+                  <span>{isSavingAd ? 'Publishing...' : editingPromoAd ? 'Update Promo Ad' : 'Publish Promo Ad'}</span>
                 </button>
               </div>
             </form>

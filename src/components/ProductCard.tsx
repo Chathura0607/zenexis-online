@@ -57,7 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
     <div
       onClick={handleCardClick}
       id={`product-${product.id}`}
-      className="group relative bg-white dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 transition-all duration-300 flex flex-col justify-between shadow-md dark:shadow-lg hover:shadow-cyan-950/20 cursor-pointer overflow-hidden"
+      className="group relative bg-white dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 transition-all duration-300 flex flex-col justify-between shadow-md dark:shadow-lg hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 cursor-pointer overflow-hidden"
     >
       {/* Top badges */}
       <div className="absolute top-2 left-2 right-10 z-10 flex items-center gap-1 pointer-events-none">
@@ -195,7 +195,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
               type="button"
               onClick={handleInstantBuyClick}
               disabled={!product.inStock}
-              className={`flex-1 py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 shadow-md ${
+              className={`flex-1 py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 shadow-md animate-shimmer-sheen ${
                 !product.inStock
                   ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed shadow-none'
                   : 'bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-amber-500/25 active:scale-95 hover:shadow-lg'

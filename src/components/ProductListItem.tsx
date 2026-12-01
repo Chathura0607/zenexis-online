@@ -73,7 +73,7 @@ export const ProductListItem: React.FC<ProductListItemProps> = ({
     <div
       onClick={handleCardClick}
       id={`product-list-${product.id}`}
-      className="group relative bg-white dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-300 flex flex-col sm:flex-row gap-3 sm:gap-5 shadow-sm hover:shadow-md cursor-pointer overflow-hidden items-center sm:items-stretch"
+      className="group relative bg-white dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-300 flex flex-col sm:flex-row gap-3 sm:gap-5 shadow-sm hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/10 cursor-pointer overflow-hidden items-center sm:items-stretch"
     >
       {/* Product Image Box */}
       <div className="relative w-full sm:w-40 md:w-48 aspect-square sm:aspect-auto rounded-xl sm:rounded-2xl overflow-hidden bg-white dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-center p-2.5 sm:p-3 shrink-0">

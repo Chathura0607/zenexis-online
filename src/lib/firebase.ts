@@ -12,7 +12,7 @@
  * 5. Missing POS Images: When POS products don't have images, Zenexis Online automatically applies category fallback banners.
  */
 
-import { Product, Order, SchoolListRequest, ProductCategory, StudyResource } from '@/types';
+import { Product, Order, SchoolListRequest, ProductCategory, StudyResource, PromoAd } from '@/types';
 import { getCategoryFallbackImage } from './constants';
 
 export interface FirebaseConfig {
@@ -888,6 +888,148 @@ export async function deleteStudyResourceFromFirestore(
       config.projectId
     )}/databases/(default)/documents/study_resources/${encodeURIComponent(
       id
+    )}?key=${encodeURIComponent(config.apiKey)}`;
+
+    const res = await fetch(url, { method: 'DELETE' });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      return { success: false, error: errData.error?.message || `HTTP ${res.status}` };
+    }
+
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err?.message };
+  }
+}
+
+/**
+ * Save or update a Promotional Ad Post into 'promo_ads' Firestore collection
+ */
+export async function savePromoAdToFirestore(
+  ad: PromoAd
+): Promise<{ success: boolean; error?: string }> {
+  const config = getFirebaseConfig();
+  if (!config || !config.projectId || !config.apiKey) {
+    return { success: false, error: 'Firebase config missing' };
+  }
+
+  try {
+    const docId = ad.id.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const fields = toFirestoreFields({
+      id: ad.id,
+      title: ad.title,
+      subtitle: ad.subtitle || '',
+      badge: ad.badge || '',
+      image: ad.image,
+      highlightPrice: ad.highlightPrice || '',
+      ctaText: ad.ctaText || 'View Deal',
+      linkedProductId: ad.linkedProductId || '',
+      linkedProductIds: ad.linkedProductIds || [],
+      linkedCategory: ad.linkedCategory || 'all',
+      linkedSearchQuery: ad.linkedSearchQuery || '',
+      accentTheme: ad.accentTheme || 'cyan',
+      isActive: Boolean(ad.isActive),
+      createdAt: ad.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      config.projectId
+    )}/databases/(default)/documents/promo_ads/${encodeURIComponent(
+      docId
+    )}?key=${encodeURIComponent(config.apiKey)}`;
+
+    const res = await fetch(url, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields }),
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      return { success: false, error: errData.error?.message || `HTTP ${res.status}` };
+    }
+
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err?.message };
+  }
+}
+
+/**
+ * Fetch all Promotional Ad Posts from Firestore 'promo_ads' collection
+ */
+export async function fetchPromoAdsFromFirestore(): Promise<{
+  success: boolean;
+  ads: PromoAd[];
+  error?: string;
+}> {
+  const config = getFirebaseConfig();
+  if (!config || !config.projectId || !config.apiKey) {
+    return { success: false, ads: [], error: 'Firebase config missing' };
+  }
+
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      config.projectId
+    )}/databases/(default)/documents/promo_ads?pageSize=100&key=${encodeURIComponent(
+      config.apiKey
+    )}`;
+
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      return { success: false, ads: [], error: err.error?.message || `HTTP ${res.status}` };
+    }
+
+    const data = await res.json();
+    const documents = data.documents || [];
+
+    const ads: PromoAd[] = documents.map((doc: any) => {
+      const { id, data: docData } = parseFirestoreDoc(doc);
+      return {
+        id: docData.id || id,
+        title: docData.title || 'Zenexis Special Offer',
+        subtitle: docData.subtitle || undefined,
+        badge: docData.badge || undefined,
+        image: docData.image || '',
+        highlightPrice: docData.highlightPrice || undefined,
+        ctaText: docData.ctaText || 'View Deal',
+        linkedProductId: docData.linkedProductId || undefined,
+        linkedProductIds: Array.isArray(docData.linkedProductIds) ? docData.linkedProductIds : undefined,
+        linkedCategory: docData.linkedCategory || 'all',
+        linkedSearchQuery: docData.linkedSearchQuery || undefined,
+        accentTheme: docData.accentTheme || 'cyan',
+        isActive: docData.isActive !== undefined ? Boolean(docData.isActive) : true,
+        createdAt: docData.createdAt || new Date().toISOString(),
+      };
+    });
+
+    ads.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    return { success: true, ads };
+  } catch (err: any) {
+    return { success: false, ads: [], error: err?.message };
+  }
+}
+
+/**
+ * Delete a Promotional Ad Post from Firestore
+ */
+export async function deletePromoAdFromFirestore(
+  id: string
+): Promise<{ success: boolean; error?: string }> {
+  const config = getFirebaseConfig();
+  if (!config || !config.projectId || !config.apiKey) {
+    return { success: false, error: 'Firebase config missing' };
+  }
+
+  try {
+    const docId = id.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      config.projectId
+    )}/databases/(default)/documents/promo_ads/${encodeURIComponent(
+      docId
     )}?key=${encodeURIComponent(config.apiKey)}`;
 
     const res = await fetch(url, { method: 'DELETE' });

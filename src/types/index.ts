@@ -209,3 +209,22 @@ export interface StudyResource {
   createdAt: string;
 }
 
+export type PromoAdTheme = 'cyan' | 'amber' | 'purple' | 'emerald' | 'rose';
+
+export interface PromoAd {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  image: string;
+  highlightPrice?: string;
+  ctaText?: string;
+  linkedProductId?: string;
+  linkedProductIds?: string[];
+  linkedCategory?: ProductCategory | 'all';
+  linkedSearchQuery?: string;
+  accentTheme?: PromoAdTheme;
+  isActive: boolean;
+  createdAt: string;
+}
+

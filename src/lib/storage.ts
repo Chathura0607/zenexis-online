@@ -1,7 +1,8 @@
-import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource, ProductCategory } from '@/types';
+import { Product, Order, SchoolListRequest, AppNotification, CartItem, CustomerProfile, ProductReview, StudyResource, ProductCategory, PromoAd } from '@/types';
 import { INITIAL_PRODUCTS, INITIAL_NOTIFICATIONS, SHOP_CONFIG } from './constants';
 import { ATLAS_CATALOG_PRODUCTS } from './atlasCatalog';
 import { MOBILE_CATALOG_PRODUCTS } from './mobileCatalog';
+import { DEFAULT_PROMO_ADS } from './promoAds';
 import {
   saveProductToFirestore,
   deleteProductFromFirestore,
@@ -14,6 +15,9 @@ import {
   saveStudyResourceToFirestore,
   fetchStudyResourcesFromFirestore,
   deleteStudyResourceFromFirestore,
+  savePromoAdToFirestore,
+  fetchPromoAdsFromFirestore,
+  deletePromoAdFromFirestore,
   isFirebaseConnected,
   batchSaveProductsToFirestore,
 } from './firebase';
@@ -32,6 +36,7 @@ const KEYS = {
   WISHLIST: 'zenexis_wishlist_v1',
   RECENTLY_VIEWED: 'zenexis_recently_viewed_v1',
   STUDY_RESOURCES: 'zenexis_study_resources_v1',
+  PROMO_ADS: 'zenexis_promo_ads_v1',
 };
 
 // Safe client-side check
@@ -1144,5 +1149,150 @@ export const syncResourcesWithFirestore = async (): Promise<{
     return { success: false, count: 0, error: cloudRes.error };
   } catch (err: any) {
     return { success: false, count: 0, error: err?.message };
+  }
+};
+
+// --- PROMOTIONAL PRODUCT ADS ---
+
+export const getStoredPromoAds = (): PromoAd[] => {
+  if (!isClient) return DEFAULT_PROMO_ADS;
+  try {
+    const raw = localStorage.getItem(KEYS.PROMO_ADS);
+    if (raw === null) {
+      return DEFAULT_PROMO_ADS;
+    }
+    const parsed: PromoAd[] = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return DEFAULT_PROMO_ADS;
+    }
+    return parsed;
+  } catch {
+    return DEFAULT_PROMO_ADS;
+  }
+};
+
+export const saveStoredPromoAds = (ads: PromoAd[]) => {
+  if (!isClient) return;
+  try {
+    localStorage.setItem(KEYS.PROMO_ADS, JSON.stringify(ads));
+  } catch {
+    // ignore storage quota errors
+  }
+  window.dispatchEvent(new Event('zenexis_promo_ads_updated'));
+};
+
+export const addPromoAd = async (
+  ad: PromoAd
+): Promise<{ success: boolean; error?: string }> => {
+  let optimizedAd = { ...ad };
+  if (optimizedAd.image && optimizedAd.image.startsWith('data:image')) {
+    try {
+      optimizedAd.image = await compressImageToDataUrl(optimizedAd.image, 900, 900, 0.78);
+    } catch {}
+  }
+
+  const current = getStoredPromoAds();
+  const updated = [optimizedAd, ...current];
+  saveStoredPromoAds(updated);
+
+  if (isFirebaseConnected()) {
+    try {
+      // Ensure any unseeded initial default ads exist in Firestore alongside the new one
+      const cloudCheck = await fetchPromoAdsFromFirestore();
+      if (cloudCheck.success && cloudCheck.ads.length === 0) {
+        await Promise.allSettled(current.map((item) => savePromoAdToFirestore(item)));
+      }
+      const res = await savePromoAdToFirestore(optimizedAd);
+      if (!res.success) return { success: false, error: res.error };
+    } catch (err: any) {
+      return { success: false, error: err?.message };
+    }
+  }
+
+  return { success: true };
+};
+
+export const updatePromoAd = async (
+  ad: PromoAd
+): Promise<{ success: boolean; error?: string }> => {
+  let optimizedAd = { ...ad };
+  if (optimizedAd.image && optimizedAd.image.startsWith('data:image')) {
+    try {
+      optimizedAd.image = await compressImageToDataUrl(optimizedAd.image, 900, 900, 0.78);
+    } catch {}
+  }
+
+  const current = getStoredPromoAds();
+  const exists = current.some((item) => item.id === optimizedAd.id);
+  const updated = exists
+    ? current.map((item) => (item.id === optimizedAd.id ? optimizedAd : item))
+    : [optimizedAd, ...current];
+  saveStoredPromoAds(updated);
+
+  if (isFirebaseConnected()) {
+    try {
+      const cloudCheck = await fetchPromoAdsFromFirestore();
+      if (cloudCheck.success && cloudCheck.ads.length === 0) {
+        await Promise.allSettled(updated.map((item) => savePromoAdToFirestore(item)));
+      } else {
+        const res = await savePromoAdToFirestore(optimizedAd);
+        if (!res.success) return { success: false, error: res.error };
+      }
+    } catch (err: any) {
+      return { success: false, error: err?.message };
+    }
+  }
+
+  return { success: true };
+};
+
+export const deletePromoAd = async (
+  id: string
+): Promise<{ success: boolean; error?: string }> => {
+  const current = getStoredPromoAds();
+  const updated = current.filter((item) => item.id !== id);
+  saveStoredPromoAds(updated);
+
+  if (isFirebaseConnected()) {
+    try {
+      const cloudCheck = await fetchPromoAdsFromFirestore();
+      if (cloudCheck.success && cloudCheck.ads.length === 0) {
+        await Promise.allSettled(updated.map((item) => savePromoAdToFirestore(item)));
+      } else {
+        const res = await deletePromoAdFromFirestore(id);
+        if (!res.success) return { success: false, error: res.error };
+      }
+    } catch (err: any) {
+      return { success: false, error: err?.message };
+    }
+  }
+
+  return { success: true };
+};
+
+export const resetPromoAdsToDefault = async (): Promise<PromoAd[]> => {
+  saveStoredPromoAds(DEFAULT_PROMO_ADS);
+  if (isFirebaseConnected()) {
+    try {
+      await Promise.allSettled(DEFAULT_PROMO_ADS.map((item) => savePromoAdToFirestore(item)));
+    } catch {}
+  }
+  return DEFAULT_PROMO_ADS;
+};
+
+export const syncPromoAdsWithFirestore = async (): Promise<PromoAd[]> => {
+  if (!isFirebaseConnected()) {
+    return getStoredPromoAds();
+  }
+
+  try {
+    const cloudRes = await fetchPromoAdsFromFirestore();
+    if (cloudRes.success && cloudRes.ads.length > 0) {
+      saveStoredPromoAds(cloudRes.ads);
+      return cloudRes.ads;
+    }
+    return getStoredPromoAds();
+  } catch {
+    return getStoredPromoAds();
   }
 };
